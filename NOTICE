@@ -6,7 +6,7 @@ Copyright 2026 goblinrs.
 
 ## License
 
-- Source code in this repository: Apache License 2.0 (see `LICENSE`).
+- Source code in this repository: MIT License (see `LICENSE`).
 - Documentation in this repository (everything under `docs/`, and the
   `README.md` file): Creative Commons Attribution 4.0 International
   (CC-BY-4.0, https://creativecommons.org/licenses/by/4.0/).
@@ -14,7 +14,7 @@ Copyright 2026 goblinrs.
 ## Trademarks
 
 "OHPCD" and the project's names and logos are trademarks of their respective
-owners. The Apache License does not grant permission to use the trademarks.
+owners. The MIT License does not grant permission to use the trademarks.
 
 ## Third-party components
 
@@ -23,7 +23,7 @@ under its own license; the license texts are in the module's source.
 
 | Module | License | Copyright notice |
 |---|---|---|
-| github.com/OpenHarmonyPCDeveloper/ohpcd-kernel | Apache License 2.0 | Copyright 2026 goblinrs (see that repository's `NOTICE` file) |
+| github.com/OpenHarmonyPCDeveloper/ohpcd-kernel | MIT | Copyright 2026 goblinrs (see that repository's `NOTICE` file) |
 | github.com/OpenHarmonyPCDeveloper/ohpcd-runner | Apache License 2.0 | Copyright 2026 goblinrs (see that repository's `NOTICE` file) |
 | github.com/jackc/pgx/v5 | MIT | Copyright (c) 2013-2021 Jack Christensen |
 | gopkg.in/yaml.v3 | Apache License 2.0 and MIT | Copyright 2011-2016 Canonical Ltd. (see the module's `LICENSE` and `NOTICE` files) |

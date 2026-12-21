@@ -1,6 +1,6 @@
 package ciapi
 
-// CI 功能包在接口层的登记（设计文档 docs/server-split.md 第 6.1、6.4 节）。CI 的 32 条路由与处理器在这里登记（ciRoutes；
+// CI 功能包在接口层的登记（设计文档 docs/server-split.md 第 6.1、6.4 节）。CI 的 33 条路由与处理器在这里登记（ciRoutes；
 // 工位侧取源码包、换限时下载地址两条任务级接口逐条标了 TaskLevel），装配时并进路由表（route_register.go）。
 
 import (
@@ -124,7 +124,7 @@ func (r runReader) JobTask(ctx context.Context, tx pgx.Tx, runID, jobID string, 
 }
 
 // ciRoutes：CI 登记的路由，按登记的先后。每条排在它的锚点（After，内核的一条路由）之后，
-// 并进路由表之后的顺序与拆分之前相同（TestRoutesBeforeSplit 逐条比对）。参数的写法见 routes.go。
+// 并进路由表之后的顺序与拆分之前相同（AI 仓库根包的 before_split_test.go 逐条比对）。参数的写法见 routes.go。
 func ciRoutes(h *handlers) []api.Route {
 	return []api.Route{
 		// 手动触发入口：列出仓库里的工作流、手动触发一个（工作流文件在托管平台上，由接入层去取）

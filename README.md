@@ -1,0 +1,47 @@
+# ohpcd-ci
+
+OHPCD 服务端的持续集成功能包与接入层，建立在内核 `ohpcd-kernel` 之上。它不单独发布：发行入口 `ohpcd` 把它和内核装配成一个程序 `ohpcd-scheduler`。
+
+## 目录
+
+| 路径 | 内容 |
+|---|---|
+| `ci.go` | 功能包的登记入口：把本仓库的迁移、路由、周期工作登记到内核的装配上 |
+| `internal/control/runs` | 任务线：一次运行的编排 |
+| `internal/control/dispatch` | 控制面回调接入层的客户端：手动触发工作流（列出工作流、触发、重新触发）、按任务取源码包 |
+| `internal/control/environments` | 作业引用的环境与它的保护规则 |
+| `internal/control/sourcedirect` | 源码直连：按提交取源码包 |
+| `internal/control/cifeature` | 功能包内部的装配 |
+| `internal/cimigrations` | 本仓库的数据库迁移（1001 号起） |
+| `internal/ciapi` | 本仓库的 HTTP 接口处理 |
+| `internal/ingress` | 接入层：接收代码托管平台的推送事件，翻译成任务，回写结果 |
+| `internal/depcheck` | 依赖检查（测试） |
+| `docs/` | 说明文档，见下 |
+
+`internal/` 下的包只能在本仓库里引用。
+
+## 文档
+
+- [docs/ingress.md](docs/ingress.md)：接入层——事件翻译、端点与可靠性约定
+- [docs/source-direct.md](docs/source-direct.md)：源码直连的服务端接口说明
+- [docs/writeback.md](docs/writeback.md)：合并请求评论按提交合并
+- 任务线、派发、环境这三个模块的职责见内核仓库的 `docs/architecture.md`
+
+## 构建与测试
+
+本仓库依赖同级的兄弟仓库 `ohpcd-kernel`。内核打了版本标签之前，`go.mod` 里写的版本是占位的 `v0.0.0`，取不到；本机开发用工作区文件把依赖指到同级的目录。四个仓库放在同一个上级目录下，在发行仓库里运行一次：
+
+    bash ../ohpcd/scripts/go_work.sh
+
+然后在本仓库里：
+
+    go build ./...
+    go test ./...
+
+连真数据库的测试与内核相同：设 `OHPCD_CONTROL_TEST_DB_URL`，库名要以 `_test` 结尾；不设时跳过。
+
+依赖检查的测试要读内核仓库的 `docs/kernel-code-interface.md`，默认到同级的 `ohpcd-kernel` 目录里找，也可以用环境变量 `OHPCD_KERNEL_INTERFACE_DOC` 指出它的位置。改了迁移文件之后重新生成清单：`go test ./internal/cimigrations -run TestMigrationsMatchManifest -update`。
+
+## 许可证
+
+Apache License 2.0，见 [LICENSE](LICENSE)。版权、文档的许可与第三方组件见 [NOTICE](NOTICE)。

@@ -1,0 +1,28 @@
+{
+  "object_kind": "push",
+  "event_name": "push",
+  "before": "0000000000000000000000000000000000000000",
+  "after": "d4e5f60718293a4b5c6d7e8f901234567890ab",
+  "ref": "refs/tags/v1.0.0",
+  "checkout_sha": "d4e5f60718293a4b5c6d7e8f901234567890ab",
+  "message": "v1.0.0",
+  "user_id": 12,
+  "user_name": "张三",
+  "user_username": "zhangsan",
+  "user_email": "zhangsan@example.com",
+  "project": {
+    "id": 301,
+    "name": "hello",
+    "path_with_namespace": "ohpcd-demo/hello",
+    "web_url": "https://atomgit.com/ohpcd-demo/hello",
+    "default_branch": "main"
+  },
+  "repository": {
+    "name": "hello",
+    "full_name": "ohpcd-demo/hello",
+    "url": "https://atomgit.com/ohpcd-demo/hello.git",
+    "git_http_url": "https://atomgit.com/ohpcd-demo/hello.git"
+  },
+  "commits": [],
+  "total_commits_count": 0
+}

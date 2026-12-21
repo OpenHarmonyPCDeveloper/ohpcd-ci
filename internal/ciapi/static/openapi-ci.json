@@ -1,0 +1,604 @@
+{
+  "paths": {
+    "/v1/runs/{run_id}/jobs/{job_id}/log": {
+      "get": {
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "从第几行开始（从 0 起）；不带是 0。",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "最多返回多少行；不带是到最后一行。上限 5000，超过是 422。",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          {
+            "name": "tail",
+            "in": "query",
+            "required": false,
+            "description": "只要最后这么多行，上限 5000；与 offset、limit 不能同时给，同时给了是 422。",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "日志的要返回的那几行（完整的行，不会从一行中间切开）。三个分段参数都不带时返回最后 2000 行，且不超过 1 MiB（两个上限先到为准）；要前面的内容用 offset / limit 分段取。分段信息在应答头里。请求头 Accept-Encoding 里有 gzip 时正文用 gzip 压缩。",
+            "headers": {
+              "X-Ohpcd-Log-Bytes": {
+                "description": "日志文件一共多少字节。",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Ohpcd-Log-Truncated": {
+                "description": "0 / 1：日志超过上限、上传前被截断过。",
+                "schema": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "X-Ohpcd-Log-Offset": {
+                "description": "这次实际从第几行开始。",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Ohpcd-Log-Returned": {
+                "description": "这次返回了多少行。",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Ohpcd-Log-Total-Lines": {
+                "description": "这份日志一共多少行。",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Ohpcd-Log-More": {
+                "description": "0 / 1：还有没返回的内容（前面或后面还有行）。只想知道后面还有没有，用 offset + returned 与 total-lines 比。",
+                "schema": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "Content-Length": {
+                "description": "这次返回的字节数。",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "固定是 no-store。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Content-Type-Options": {
+                "description": "固定是 nosniff。",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/x-ndjson": {
+                "schema": {
+                  "type": "string",
+                  "description": "一行一个 JSON 对象的文本。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs/{run_id}/queue-reasons": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Get Run Queue Reasons",
+        "description": "Go 版独有（12-17 增）。要登录。\n\n一个构建里还在排队的作业各卡在哪一项（只读的诊断，不改变任务的派发）：把每个排队中的作业对工位的要求（能力、隔离级别、工位组）与本仓库可用的工位组里的在线工位逐台比一遍，给出汇总——在线几台、几台三项都满足、几台此刻有空、没有一台能接时卡在哪几项（worker_group 工位组 / isolation 隔离级别 / capability 能力 / combination 各项分别有工位满足但没有一台同时满足；busy 是有工位满足、只是在忙）。state 是 backoff（退避期里）或 expired（已过截止时间）的作业不在这份判断里。只有汇总的个数：不带任何一台工位的身份或隔离级别。可见范围与构建详情相同。",
+        "operationId": "get_run_queue_reasons_v1_runs__run_id__queue_reasons_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "description": "构建编号（UUID）。",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "排队中的作业与在线工位的匹配结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "run_id": {
+                          "type": "string"
+                        },
+                        "jobs": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "job_id": {
+                                "type": "string"
+                              },
+                              "key": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "position": {
+                                "type": "integer"
+                              },
+                              "requirements": {
+                                "type": "object",
+                                "properties": {
+                                  "capabilities": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "isolation": {
+                                    "type": "string",
+                                    "enum": [
+                                      "strong",
+                                      "workspace",
+                                      "degraded"
+                                    ]
+                                  },
+                                  "worker_group": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  }
+                                }
+                              },
+                              "state": {
+                                "type": "string",
+                                "enum": [
+                                  "waiting",
+                                  "backoff",
+                                  "expired"
+                                ]
+                              },
+                              "queued_seconds": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "online": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "matched": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "idle": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "blockers": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "enum": [
+                                    "worker_group",
+                                    "isolation",
+                                    "capability",
+                                    "busy",
+                                    "combination"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "run_id",
+                        "jobs"
+                      ]
+                    },
+                    "error": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "data",
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "404": {
+              "description": "`not_found`：构建不存在，或者当前用户看不到它所在的仓库，两种情况的文案相同。",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorEnvelope"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "422": {
+              "description": "`validation_error`：路径参数、查询参数或请求体没过校验，message 是第一条问题的位置与说明。",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorEnvelope"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/public/runs/summary": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Get Public Runs Summary",
+        "description": "Go 版独有（12-21 加）。匿名：不要登录。\n\n对外展示的仓库的构建汇总，门户的总览页用。只给汇总数字，不带仓库名；统计的范围与匿名的构建列表相同——只算对外展示的仓库（与公开仓库目录同一个范围）。\n\n三个窗口按建立时间切：24h（最近 24 小时）、7d（最近 7 天）、all（不限时间）。窗口里的每个数都是「在这个窗口里建立的构建」此刻的状态或结论，所以 runs = completed + in_progress + queued + action_required。",
+        "operationId": "public_run_summary_v1_public_runs_summary_get",
+        "responses": {
+          "200": {
+            "description": "三个窗口各一组数字。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "generated_at",
+                        "windows"
+                      ],
+                      "properties": {
+                        "generated_at": {
+                          "type": "string",
+                          "description": "生成时间（UTC，ISO 8601）。"
+                        },
+                        "windows": {
+                          "type": "object",
+                          "required": [
+                            "24h",
+                            "7d",
+                            "all"
+                          ],
+                          "properties": {
+                            "24h": {
+                              "type": "object",
+                              "required": [
+                                "runs",
+                                "completed",
+                                "success",
+                                "failure",
+                                "cancelled",
+                                "timed_out",
+                                "startup_failure",
+                                "skipped",
+                                "in_progress",
+                                "queued",
+                                "action_required",
+                                "success_rate"
+                              ],
+                              "properties": {
+                                "runs": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "这个窗口里建立的构建次数（按建立时间算）。"
+                                },
+                                "completed": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "其中已经结束的。"
+                                },
+                                "success": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "已经结束的构建里结论是 success 的次数。"
+                                },
+                                "failure": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "已经结束的构建里结论是 failure 的次数。"
+                                },
+                                "cancelled": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "已经结束的构建里结论是 cancelled 的次数。"
+                                },
+                                "timed_out": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "已经结束的构建里结论是 timed_out 的次数。"
+                                },
+                                "startup_failure": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "已经结束的构建里结论是 startup_failure 的次数。"
+                                },
+                                "skipped": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "已经结束的构建里结论是 skipped 的次数。"
+                                },
+                                "in_progress": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "排队中、并且已经有作业在工位上执行的（与构建列表里的「进行中」是同一个口径）。"
+                                },
+                                "queued": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "其余排队中的，含构建列表里单列为「等待中」的那两种（等并发组、等环境的保护规则）。"
+                                },
+                                "action_required": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "等待处理的。"
+                                },
+                                "success_rate": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "description": "success 除以 completed，保留四位小数；completed 为 0 时是 null。"
+                                }
+                              }
+                            },
+                            "7d": {
+                              "type": "object",
+                              "required": [
+                                "runs",
+                                "completed",
+                                "success",
+                                "failure",
+                                "cancelled",
+                                "timed_out",
+                                "startup_failure",
+                                "skipped",
+                                "in_progress",
+                                "queued",
+                                "action_required",
+                                "success_rate"
+                              ],
+                              "properties": {
+                                "runs": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "这个窗口里建立的构建次数（按建立时间算）。"
+                                },
+                                "completed": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "其中已经结束的。"
+                                },
+                                "success": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "已经结束的构建里结论是 success 的次数。"
+                                },
+                                "failure": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "已经结束的构建里结论是 failure 的次数。"
+                                },
+                                "cancelled": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "已经结束的构建里结论是 cancelled 的次数。"
+                                },
+                                "timed_out": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "已经结束的构建里结论是 timed_out 的次数。"
+                                },
+                                "startup_failure": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "已经结束的构建里结论是 startup_failure 的次数。"
+                                },
+                                "skipped": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "已经结束的构建里结论是 skipped 的次数。"
+                                },
+                                "in_progress": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "排队中、并且已经有作业在工位上执行的（与构建列表里的「进行中」是同一个口径）。"
+                                },
+                                "queued": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "其余排队中的，含构建列表里单列为「等待中」的那两种（等并发组、等环境的保护规则）。"
+                                },
+                                "action_required": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "等待处理的。"
+                                },
+                                "success_rate": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "description": "success 除以 completed，保留四位小数；completed 为 0 时是 null。"
+                                }
+                              }
+                            },
+                            "all": {
+                              "type": "object",
+                              "required": [
+                                "runs",
+                                "completed",
+                                "success",
+                                "failure",
+                                "cancelled",
+                                "timed_out",
+                                "startup_failure",
+                                "skipped",
+                                "in_progress",
+                                "queued",
+                                "action_required",
+                                "success_rate"
+                              ],
+                              "properties": {
+                                "runs": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "这个窗口里建立的构建次数（按建立时间算）。"
+                                },
+                                "completed": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "其中已经结束的。"
+                                },
+                                "success": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "已经结束的构建里结论是 success 的次数。"
+                                },
+                                "failure": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "已经结束的构建里结论是 failure 的次数。"
+                                },
+                                "cancelled": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "已经结束的构建里结论是 cancelled 的次数。"
+                                },
+                                "timed_out": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "已经结束的构建里结论是 timed_out 的次数。"
+                                },
+                                "startup_failure": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "已经结束的构建里结论是 startup_failure 的次数。"
+                                },
+                                "skipped": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "已经结束的构建里结论是 skipped 的次数。"
+                                },
+                                "in_progress": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "排队中、并且已经有作业在工位上执行的（与构建列表里的「进行中」是同一个口径）。"
+                                },
+                                "queued": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "其余排队中的，含构建列表里单列为「等待中」的那两种（等并发组、等环境的保护规则）。"
+                                },
+                                "action_required": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "description": "等待处理的。"
+                                },
+                                "success_rate": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "description": "success 除以 completed，保留四位小数；completed 为 0 时是 null。"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

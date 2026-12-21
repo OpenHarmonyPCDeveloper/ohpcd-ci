@@ -1,0 +1,5966 @@
+{
+ "meta": {
+  "recorded_at": "2026-12-08T18:17:50+0800",
+  "python": "3.12.3",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+  "source": {
+   "root": "/tmp/ohpcd-g62/gosync1208_src/ohpcd-control",
+   "git": null,
+   "dirty": null,
+   "files": {
+    "dispatch/client.py": "3b82809f895895c6ab57e12a942951a7faae97913c98591dea195146dbc8282f",
+    "dispatch/service.py": "ac2b988328ad49361c436bd5d737c9837aed5291aead32a049e5226122da4c09",
+    "runs/workflow.py": "96e8abd7cbdddcf8bc1eb8d65fbf8f8d7f33c43e84bde7b05a667d0c4af56d7e",
+    "domain/reposecrets.py": "442b2ed1ae0c2baf177942ef0e668fe73beecf45ce7531cc496cf9dcded8d147",
+    "config.py": "601a1cb5691243a7e2f6be69599230d188b491259942dcca709df8930448383a"
+   }
+  }
+ },
+ "errors": [
+  {
+   "class": "IngressNotConfigured",
+   "message": "IngressNotConfigured 的说明",
+   "result": {
+    "error": {
+     "code": "ingress_not_configured",
+     "http_status": 503,
+     "message": "IngressNotConfigured 的说明"
+    }
+   }
+  },
+  {
+   "class": "IngressUnreachable",
+   "message": "IngressUnreachable 的说明",
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "IngressUnreachable 的说明"
+    }
+   }
+  },
+  {
+   "class": "DispatchRejected",
+   "message": "DispatchRejected 的说明",
+   "result": {
+    "error": {
+     "code": "dispatch_rejected",
+     "http_status": 422,
+     "message": "DispatchRejected 的说明"
+    }
+   }
+  }
+ ],
+ "explain": [
+  {
+   "case": "plain",
+   "status": 400,
+   "body": "{\"detail\": \"boom\"}",
+   "content_type": "application/json",
+   "result": {
+    "ok": "boom"
+   }
+  },
+  {
+   "case": "strip",
+   "status": 400,
+   "body": "{\"detail\": \"  boom  \"}",
+   "content_type": "application/json",
+   "result": {
+    "ok": "boom"
+   }
+  },
+  {
+   "case": "empty",
+   "status": 400,
+   "body": "{\"detail\": \"\"}",
+   "content_type": "application/json",
+   "result": {
+    "ok": ""
+   }
+  },
+  {
+   "case": "list",
+   "status": 422,
+   "body": "{\"detail\": [\"a\", \" \", {\"loc\": [\"body\", \"query\", \"ref\"], \"msg\": \" bad \"}, {\"msg\": \"q\"}, \"x\"]}",
+   "content_type": "application/json",
+   "result": {
+    "ok": "a; query.ref: bad; q; x"
+   }
+  },
+  {
+   "case": "list-skip",
+   "status": 422,
+   "body": "{\"detail\": [\"a\", 1, null, true]}",
+   "content_type": "application/json",
+   "result": {
+    "ok": "a"
+   }
+  },
+  {
+   "case": "loc-kinds",
+   "status": 422,
+   "body": "{\"detail\": [{\"loc\": [1, 2.5, true, null, [\"a\"], {\"k\": \"v\"}], \"msg\": \"z\"}]}",
+   "content_type": "application/json",
+   "result": {
+    "ok": "1.2.5.True.None.['a'].{'k': 'v'}: z"
+   }
+  },
+  {
+   "case": "loc-text",
+   "status": 422,
+   "body": "{\"detail\": [{\"loc\": \"ab\", \"msg\": \"n\"}]}",
+   "content_type": "application/json",
+   "result": {
+    "ok": "a.b: n"
+   }
+  },
+  {
+   "case": "loc-dict",
+   "status": 422,
+   "body": "{\"detail\": [{\"loc\": {\"inputs\": 1, \"z\": 2}, \"msg\": \"w\"}]}",
+   "content_type": "application/json",
+   "result": {
+    "ok": "inputs.z: w"
+   }
+  },
+  {
+   "case": "no-msg",
+   "status": 422,
+   "body": "{\"detail\": [{\"loc\": [\"a\"]}]}",
+   "content_type": "application/json",
+   "result": {
+    "ok": "a: "
+   }
+  },
+  {
+   "case": "empty-item",
+   "status": 422,
+   "body": "{\"detail\": [{}]}",
+   "content_type": "application/json",
+   "result": {
+    "ok": ""
+   }
+  },
+  {
+   "case": "not-list",
+   "status": 400,
+   "body": "{\"detail\": {\"a\": 1}}",
+   "content_type": "application/json",
+   "result": {
+    "ok": ""
+   }
+  },
+  {
+   "case": "number",
+   "status": 400,
+   "body": "{\"detail\": 5}",
+   "content_type": "application/json",
+   "result": {
+    "ok": ""
+   }
+  },
+  {
+   "case": "null",
+   "status": 400,
+   "body": "{\"detail\": null}",
+   "content_type": "application/json",
+   "result": {
+    "ok": ""
+   }
+  },
+  {
+   "case": "other-key",
+   "status": 400,
+   "body": "{\"other\": 1}",
+   "content_type": "application/json",
+   "result": {
+    "ok": ""
+   }
+  },
+  {
+   "case": "array",
+   "status": 400,
+   "body": "[]",
+   "content_type": "application/json",
+   "result": {
+    "ok": ""
+   }
+  },
+  {
+   "case": "text",
+   "status": 400,
+   "body": "oops",
+   "content_type": "text/plain",
+   "result": {
+    "ok": ""
+   }
+  },
+  {
+   "case": "broken-json",
+   "status": 400,
+   "body": "{",
+   "content_type": "application/json",
+   "result": {
+    "ok": ""
+   }
+  },
+  {
+   "case": "long",
+   "status": 400,
+   "body": "{\"detail\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
+   "content_type": "application/json",
+   "result": {
+    "ok": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  },
+  {
+   "case": "long-list",
+   "status": 422,
+   "body": "{\"detail\": [\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\", \"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"]}",
+   "content_type": "application/json",
+   "result": {
+    "ok": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy; zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+   }
+  },
+  {
+   "case": "loc-null",
+   "status": 500,
+   "body": "{\"detail\": [{\"loc\": null, \"msg\": \"m\"}]}",
+   "content_type": "application/json",
+   "result": {
+    "raised": {
+     "class": "TypeError",
+     "message": "'NoneType' object is not iterable"
+    }
+   }
+  },
+  {
+   "case": "loc-int",
+   "status": 500,
+   "body": "{\"detail\": [{\"loc\": 7, \"msg\": \"m\"}]}",
+   "content_type": "application/json",
+   "result": {
+    "raised": {
+     "class": "TypeError",
+     "message": "'int' object is not iterable"
+    }
+   }
+  },
+  {
+   "case": "loc-float",
+   "status": 500,
+   "body": "{\"detail\": [{\"loc\": 2.5, \"msg\": \"m\"}]}",
+   "content_type": "application/json",
+   "result": {
+    "raised": {
+     "class": "TypeError",
+     "message": "'float' object is not iterable"
+    }
+   }
+  },
+  {
+   "case": "loc-true",
+   "status": 500,
+   "body": "{\"detail\": [{\"loc\": true, \"msg\": \"m\"}]}",
+   "content_type": "application/json",
+   "result": {
+    "raised": {
+     "class": "TypeError",
+     "message": "'bool' object is not iterable"
+    }
+   }
+  }
+ ],
+ "settings": [
+  {
+   "case": "nothing",
+   "url": null,
+   "tokens": "none",
+   "message": "控制面没有配置接入层（OHPCD_CONTROL_INGRESS_URL 为空），手动触发入口不可用",
+   "notice": null
+  },
+  {
+   "case": "url-only",
+   "url": "http://ingress.test",
+   "tokens": "none",
+   "message": "控制面的服务令牌表里没有名为 'ingress' 的令牌（OHPCD_CONTROL_SERVICE_TOKENS），无法回调接入层，手动触发入口不可用",
+   "notice": "控制面的服务令牌表里没有名为 'ingress' 的令牌（OHPCD_CONTROL_SERVICE_TOKENS），无法回调接入层，手动触发入口不可用"
+  },
+  {
+   "case": "token-only",
+   "url": null,
+   "tokens": "ingress",
+   "message": "控制面没有配置接入层（OHPCD_CONTROL_INGRESS_URL 为空），手动触发入口不可用",
+   "notice": null
+  },
+  {
+   "case": "both",
+   "url": "http://ingress.test",
+   "tokens": "ingress",
+   "message": "控制面的服务令牌表里没有名为 'ingress' 的令牌（OHPCD_CONTROL_SERVICE_TOKENS），无法回调接入层，手动触发入口不可用",
+   "notice": null
+  },
+  {
+   "case": "other-token",
+   "url": "http://ingress.test",
+   "tokens": "gateway",
+   "message": "控制面的服务令牌表里没有名为 'ingress' 的令牌（OHPCD_CONTROL_SERVICE_TOKENS），无法回调接入层，手动触发入口不可用",
+   "notice": "控制面的服务令牌表里没有名为 'ingress' 的令牌（OHPCD_CONTROL_SERVICE_TOKENS），无法回调接入层，手动触发入口不可用"
+  }
+ ],
+ "client": [
+  {
+   "call": "fetch_workflows",
+   "case": "ok",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"head_sha\": \"abc123\", \"ref\": \"main\", \"items\": [{\"path\": \".github/workflows/ci.yml\", \"content\": \"name: ci\\non: workflow_dispatch\\n\"}, {\"path\": \".github/workflows/nightly.yaml\", \"content\": \"on:\\n  schedule:\\n    - cron: '0 3 * * *'\\n\"}]}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "head_sha": {
+       "kind": "str",
+       "value": "abc123"
+      },
+      "ref": {
+       "kind": "str",
+       "value": "main"
+      },
+      "items": {
+       "kind": "list",
+       "value": [
+        {
+         "kind": "dict",
+         "value": {
+          "path": {
+           "kind": "str",
+           "value": ".github/workflows/ci.yml"
+          },
+          "content": {
+           "kind": "str",
+           "value": "name: ci\non: workflow_dispatch\n"
+          }
+         }
+        },
+        {
+         "kind": "dict",
+         "value": {
+          "path": {
+           "kind": "str",
+           "value": ".github/workflows/nightly.yaml"
+          },
+          "content": {
+           "kind": "str",
+           "value": "on:\n  schedule:\n    - cron: '0 3 * * *'\n"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "bare",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"items\": []}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "head_sha": {
+       "kind": "str",
+       "value": ""
+      },
+      "ref": {
+       "kind": "none",
+       "value": null
+      },
+      "items": {
+       "kind": "list",
+       "value": []
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "head-missing",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"items\": [{\"path\": \"a\", \"content\": \"\"}], \"ref\": 5}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "head_sha": {
+       "kind": "str",
+       "value": ""
+      },
+      "ref": {
+       "kind": "none",
+       "value": null
+      },
+      "items": {
+       "kind": "list",
+       "value": [
+        {
+         "kind": "dict",
+         "value": {
+          "path": {
+           "kind": "str",
+           "value": "a"
+          },
+          "content": {
+           "kind": "str",
+           "value": ""
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "not-json",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "oops",
+    "content_type": "text/plain"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层的应答不是 JSON"
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "json-list",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "[]",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层的应答不是 JSON 对象"
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "no-items",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层的工作流列表应答形状不对"
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "items-not-list",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"items\": {}}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层的工作流列表应答形状不对"
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "item-not-dict",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"items\": [\"a\"]}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层的工作流列表应答形状不对"
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "item-no-path",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"items\": [{\"content\": \"x\"}]}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层的工作流列表应答形状不对"
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "item-no-content",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"items\": [{\"path\": \"a\"}]}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层的工作流列表应答形状不对"
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "unauthorized",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     }
+    }
+   },
+   "response": {
+    "status": 401,
+    "body": "{\"detail\": \"no\"}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层没有正常应答（HTTP 401）"
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "forbidden",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     }
+    }
+   },
+   "response": {
+    "status": 403,
+    "body": "",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层没有正常应答（HTTP 403）"
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "redirect",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     }
+    }
+   },
+   "response": {
+    "status": 302,
+    "body": "",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层没有正常应答（HTTP 302）"
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "server-error",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     }
+    }
+   },
+   "response": {
+    "status": 500,
+    "body": "boom",
+    "content_type": "text/plain"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层没有正常应答（HTTP 500）"
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "not-found",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     }
+    }
+   },
+   "response": {
+    "status": 404,
+    "body": "{\"detail\": \"no such repo\"}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "error": {
+     "code": "not_found",
+     "http_status": 404,
+     "message": "仓库或分支在托管平台上不存在（接入层：no such repo）"
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "not-found-problems",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     }
+    }
+   },
+   "response": {
+    "status": 404,
+    "body": "{\"detail\": [{\"loc\": [\"query\", \"ref\"], \"msg\": \"Input should be a valid ref\", \"input\": \"SECRET-INPUT\"}, {\"loc\": [\"query\", \"repo\"], \"msg\": \"bad repo\"}]}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "error": {
+     "code": "not_found",
+     "http_status": 404,
+     "message": "仓库或分支在托管平台上不存在（接入层：query.ref: Input should be a valid ref; query.repo: bad repo）"
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "not-found-plain",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     }
+    }
+   },
+   "response": {
+    "status": 404,
+    "body": "gone",
+    "content_type": "text/plain"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "error": {
+     "code": "not_found",
+     "http_status": 404,
+     "message": "仓库或分支在托管平台上不存在"
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "unreachable",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     }
+    }
+   },
+   "response": null,
+   "request": null,
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层不可达或没有按时应答"
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "no-ref",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "none",
+      "value": null
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"head_sha\": \"abc123\", \"ref\": \"main\", \"items\": [{\"path\": \".github/workflows/ci.yml\", \"content\": \"name: ci\\non: workflow_dispatch\\n\"}, {\"path\": \".github/workflows/nightly.yaml\", \"content\": \"on:\\n  schedule:\\n    - cron: '0 3 * * *'\\n\"}]}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "head_sha": {
+       "kind": "str",
+       "value": "abc123"
+      },
+      "ref": {
+       "kind": "str",
+       "value": "main"
+      },
+      "items": {
+       "kind": "list",
+       "value": [
+        {
+         "kind": "dict",
+         "value": {
+          "path": {
+           "kind": "str",
+           "value": ".github/workflows/ci.yml"
+          },
+          "content": {
+           "kind": "str",
+           "value": "name: ci\non: workflow_dispatch\n"
+          }
+         }
+        },
+        {
+         "kind": "dict",
+         "value": {
+          "path": {
+           "kind": "str",
+           "value": ".github/workflows/nightly.yaml"
+          },
+          "content": {
+           "kind": "str",
+           "value": "on:\n  schedule:\n    - cron: '0 3 * * *'\n"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "empty-ref",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": ""
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"head_sha\": \"abc123\", \"ref\": \"main\", \"items\": [{\"path\": \".github/workflows/ci.yml\", \"content\": \"name: ci\\non: workflow_dispatch\\n\"}, {\"path\": \".github/workflows/nightly.yaml\", \"content\": \"on:\\n  schedule:\\n    - cron: '0 3 * * *'\\n\"}]}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "head_sha": {
+       "kind": "str",
+       "value": "abc123"
+      },
+      "ref": {
+       "kind": "str",
+       "value": "main"
+      },
+      "items": {
+       "kind": "list",
+       "value": [
+        {
+         "kind": "dict",
+         "value": {
+          "path": {
+           "kind": "str",
+           "value": ".github/workflows/ci.yml"
+          },
+          "content": {
+           "kind": "str",
+           "value": "name: ci\non: workflow_dispatch\n"
+          }
+         }
+        },
+        {
+         "kind": "dict",
+         "value": {
+          "path": {
+           "kind": "str",
+           "value": ".github/workflows/nightly.yaml"
+          },
+          "content": {
+           "kind": "str",
+           "value": "on:\n  schedule:\n    - cron: '0 3 * * *'\n"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "encoded",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "o/r"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "feat/x y"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"head_sha\": \"abc123\", \"ref\": \"main\", \"items\": [{\"path\": \".github/workflows/ci.yml\", \"content\": \"name: ci\\non: workflow_dispatch\\n\"}, {\"path\": \".github/workflows/nightly.yaml\", \"content\": \"on:\\n  schedule:\\n    - cron: '0 3 * * *'\\n\"}]}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=o%2Fr&ref=feat%2Fx+y",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "head_sha": {
+       "kind": "str",
+       "value": "abc123"
+      },
+      "ref": {
+       "kind": "str",
+       "value": "main"
+      },
+      "items": {
+       "kind": "list",
+       "value": [
+        {
+         "kind": "dict",
+         "value": {
+          "path": {
+           "kind": "str",
+           "value": ".github/workflows/ci.yml"
+          },
+          "content": {
+           "kind": "str",
+           "value": "name: ci\non: workflow_dispatch\n"
+          }
+         }
+        },
+        {
+         "kind": "dict",
+         "value": {
+          "path": {
+           "kind": "str",
+           "value": ".github/workflows/nightly.yaml"
+          },
+          "content": {
+           "kind": "str",
+           "value": "on:\n  schedule:\n    - cron: '0 3 * * *'\n"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "provider",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "provider": {
+      "kind": "str",
+      "value": "github"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"head_sha\": \"abc123\", \"ref\": \"main\", \"items\": [{\"path\": \".github/workflows/ci.yml\", \"content\": \"name: ci\\non: workflow_dispatch\\n\"}, {\"path\": \".github/workflows/nightly.yaml\", \"content\": \"on:\\n  schedule:\\n    - cron: '0 3 * * *'\\n\"}]}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main&provider=github",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "head_sha": {
+       "kind": "str",
+       "value": "abc123"
+      },
+      "ref": {
+       "kind": "str",
+       "value": "main"
+      },
+      "items": {
+       "kind": "list",
+       "value": [
+        {
+         "kind": "dict",
+         "value": {
+          "path": {
+           "kind": "str",
+           "value": ".github/workflows/ci.yml"
+          },
+          "content": {
+           "kind": "str",
+           "value": "name: ci\non: workflow_dispatch\n"
+          }
+         }
+        },
+        {
+         "kind": "dict",
+         "value": {
+          "path": {
+           "kind": "str",
+           "value": ".github/workflows/nightly.yaml"
+          },
+          "content": {
+           "kind": "str",
+           "value": "on:\n  schedule:\n    - cron: '0 3 * * *'\n"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "provider-no-ref",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "none",
+      "value": null
+     },
+     "provider": {
+      "kind": "str",
+      "value": "atomgit"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"head_sha\": \"abc123\", \"ref\": \"main\", \"items\": [{\"path\": \".github/workflows/ci.yml\", \"content\": \"name: ci\\non: workflow_dispatch\\n\"}, {\"path\": \".github/workflows/nightly.yaml\", \"content\": \"on:\\n  schedule:\\n    - cron: '0 3 * * *'\\n\"}]}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&provider=atomgit",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "head_sha": {
+       "kind": "str",
+       "value": "abc123"
+      },
+      "ref": {
+       "kind": "str",
+       "value": "main"
+      },
+      "items": {
+       "kind": "list",
+       "value": [
+        {
+         "kind": "dict",
+         "value": {
+          "path": {
+           "kind": "str",
+           "value": ".github/workflows/ci.yml"
+          },
+          "content": {
+           "kind": "str",
+           "value": "name: ci\non: workflow_dispatch\n"
+          }
+         }
+        },
+        {
+         "kind": "dict",
+         "value": {
+          "path": {
+           "kind": "str",
+           "value": ".github/workflows/nightly.yaml"
+          },
+          "content": {
+           "kind": "str",
+           "value": "on:\n  schedule:\n    - cron: '0 3 * * *'\n"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "provider-none",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "provider": {
+      "kind": "none",
+      "value": null
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"head_sha\": \"abc123\", \"ref\": \"main\", \"items\": [{\"path\": \".github/workflows/ci.yml\", \"content\": \"name: ci\\non: workflow_dispatch\\n\"}, {\"path\": \".github/workflows/nightly.yaml\", \"content\": \"on:\\n  schedule:\\n    - cron: '0 3 * * *'\\n\"}]}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "head_sha": {
+       "kind": "str",
+       "value": "abc123"
+      },
+      "ref": {
+       "kind": "str",
+       "value": "main"
+      },
+      "items": {
+       "kind": "list",
+       "value": [
+        {
+         "kind": "dict",
+         "value": {
+          "path": {
+           "kind": "str",
+           "value": ".github/workflows/ci.yml"
+          },
+          "content": {
+           "kind": "str",
+           "value": "name: ci\non: workflow_dispatch\n"
+          }
+         }
+        },
+        {
+         "kind": "dict",
+         "value": {
+          "path": {
+           "kind": "str",
+           "value": ".github/workflows/nightly.yaml"
+          },
+          "content": {
+           "kind": "str",
+           "value": "on:\n  schedule:\n    - cron: '0 3 * * *'\n"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "provider-empty",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "provider": {
+      "kind": "str",
+      "value": ""
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"head_sha\": \"abc123\", \"ref\": \"main\", \"items\": [{\"path\": \".github/workflows/ci.yml\", \"content\": \"name: ci\\non: workflow_dispatch\\n\"}, {\"path\": \".github/workflows/nightly.yaml\", \"content\": \"on:\\n  schedule:\\n    - cron: '0 3 * * *'\\n\"}]}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=octocat%2Fhello&ref=main",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "head_sha": {
+       "kind": "str",
+       "value": "abc123"
+      },
+      "ref": {
+       "kind": "str",
+       "value": "main"
+      },
+      "items": {
+       "kind": "list",
+       "value": [
+        {
+         "kind": "dict",
+         "value": {
+          "path": {
+           "kind": "str",
+           "value": ".github/workflows/ci.yml"
+          },
+          "content": {
+           "kind": "str",
+           "value": "name: ci\non: workflow_dispatch\n"
+          }
+         }
+        },
+        {
+         "kind": "dict",
+         "value": {
+          "path": {
+           "kind": "str",
+           "value": ".github/workflows/nightly.yaml"
+          },
+          "content": {
+           "kind": "str",
+           "value": "on:\n  schedule:\n    - cron: '0 3 * * *'\n"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "fetch_workflows",
+   "case": "provider-encoded",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "o/r"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "feat/x y"
+     },
+     "provider": {
+      "kind": "str",
+      "value": "gi thub"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"head_sha\": \"abc123\", \"ref\": \"main\", \"items\": [{\"path\": \".github/workflows/ci.yml\", \"content\": \"name: ci\\non: workflow_dispatch\\n\"}, {\"path\": \".github/workflows/nightly.yaml\", \"content\": \"on:\\n  schedule:\\n    - cron: '0 3 * * *'\\n\"}]}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/workflows",
+    "query": "repo=o%2Fr&ref=feat%2Fx+y&provider=gi+thub",
+    "bearer": true,
+    "content_type": null,
+    "body": ""
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "head_sha": {
+       "kind": "str",
+       "value": "abc123"
+      },
+      "ref": {
+       "kind": "str",
+       "value": "main"
+      },
+      "items": {
+       "kind": "list",
+       "value": [
+        {
+         "kind": "dict",
+         "value": {
+          "path": {
+           "kind": "str",
+           "value": ".github/workflows/ci.yml"
+          },
+          "content": {
+           "kind": "str",
+           "value": "name: ci\non: workflow_dispatch\n"
+          }
+         }
+        },
+        {
+         "kind": "dict",
+         "value": {
+          "path": {
+           "kind": "str",
+           "value": ".github/workflows/nightly.yaml"
+          },
+          "content": {
+           "kind": "str",
+           "value": "on:\n  schedule:\n    - cron: '0 3 * * *'\n"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "ok",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"delivery_id\": \"d-1\", \"head_sha\": \"abc\", \"runs\": [{\"run_id\": \"11111111-2222-4333-8444-555555555555\", \"workflow\": \".github/workflows/ci.yml\"}], \"created\": 1}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/dispatch",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"repo\":\"octocat/hello\",\"ref\":\"main\",\"workflow\":\".github/workflows/ci.yml\",\"inputs\":{\"env\":\"dev\",\"flag\":null},\"actor\":\"alice\",\"delivery_id\":\"d-1\"}"
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "delivery_id": {
+       "kind": "str",
+       "value": "d-1"
+      },
+      "head_sha": {
+       "kind": "str",
+       "value": "abc"
+      },
+      "runs": {
+       "kind": "list",
+       "value": [
+        {
+         "kind": "dict",
+         "value": {
+          "run_id": {
+           "kind": "str",
+           "value": "11111111-2222-4333-8444-555555555555"
+          },
+          "workflow": {
+           "kind": "str",
+           "value": ".github/workflows/ci.yml"
+          }
+         }
+        }
+       ]
+      },
+      "created": {
+       "kind": "int",
+       "value": "1"
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "created-missing",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"delivery_id\": \"d-1\", \"runs\": [{\"run_id\": \"11111111-2222-4333-8444-555555555555\", \"workflow\": \".github/workflows/ci.yml\"}, {\"workflow\": \"x\"}]}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/dispatch",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"repo\":\"octocat/hello\",\"ref\":\"main\",\"workflow\":\".github/workflows/ci.yml\",\"inputs\":{\"env\":\"dev\",\"flag\":null},\"actor\":\"alice\",\"delivery_id\":\"d-1\"}"
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "delivery_id": {
+       "kind": "str",
+       "value": "d-1"
+      },
+      "head_sha": {
+       "kind": "str",
+       "value": ""
+      },
+      "runs": {
+       "kind": "list",
+       "value": [
+        {
+         "kind": "dict",
+         "value": {
+          "run_id": {
+           "kind": "str",
+           "value": "11111111-2222-4333-8444-555555555555"
+          },
+          "workflow": {
+           "kind": "str",
+           "value": ".github/workflows/ci.yml"
+          }
+         }
+        },
+        {
+         "kind": "dict",
+         "value": {
+          "workflow": {
+           "kind": "str",
+           "value": "x"
+          }
+         }
+        }
+       ]
+      },
+      "created": {
+       "kind": "int",
+       "value": "1"
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "created-bool",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"delivery_id\": \"d-1\", \"runs\": [{\"run_id\": \"11111111-2222-4333-8444-555555555555\", \"workflow\": \".github/workflows/ci.yml\"}], \"created\": true}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/dispatch",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"repo\":\"octocat/hello\",\"ref\":\"main\",\"workflow\":\".github/workflows/ci.yml\",\"inputs\":{\"env\":\"dev\",\"flag\":null},\"actor\":\"alice\",\"delivery_id\":\"d-1\"}"
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "delivery_id": {
+       "kind": "str",
+       "value": "d-1"
+      },
+      "head_sha": {
+       "kind": "str",
+       "value": ""
+      },
+      "runs": {
+       "kind": "list",
+       "value": [
+        {
+         "kind": "dict",
+         "value": {
+          "run_id": {
+           "kind": "str",
+           "value": "11111111-2222-4333-8444-555555555555"
+          },
+          "workflow": {
+           "kind": "str",
+           "value": ".github/workflows/ci.yml"
+          }
+         }
+        }
+       ]
+      },
+      "created": {
+       "kind": "int",
+       "value": "1"
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "created-text",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"delivery_id\": \"d-1\", \"runs\": [], \"created\": \"3\"}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/dispatch",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"repo\":\"octocat/hello\",\"ref\":\"main\",\"workflow\":\".github/workflows/ci.yml\",\"inputs\":{\"env\":\"dev\",\"flag\":null},\"actor\":\"alice\",\"delivery_id\":\"d-1\"}"
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "delivery_id": {
+       "kind": "str",
+       "value": "d-1"
+      },
+      "head_sha": {
+       "kind": "str",
+       "value": ""
+      },
+      "runs": {
+       "kind": "list",
+       "value": []
+      },
+      "created": {
+       "kind": "int",
+       "value": "0"
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "no-head",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"delivery_id\": \"d-1\", \"runs\": []}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/dispatch",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"repo\":\"octocat/hello\",\"ref\":\"main\",\"workflow\":\".github/workflows/ci.yml\",\"inputs\":{\"env\":\"dev\",\"flag\":null},\"actor\":\"alice\",\"delivery_id\":\"d-1\"}"
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "delivery_id": {
+       "kind": "str",
+       "value": "d-1"
+      },
+      "head_sha": {
+       "kind": "str",
+       "value": ""
+      },
+      "runs": {
+       "kind": "list",
+       "value": []
+      },
+      "created": {
+       "kind": "int",
+       "value": "0"
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "no-delivery",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"runs\": []}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/dispatch",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"repo\":\"octocat/hello\",\"ref\":\"main\",\"workflow\":\".github/workflows/ci.yml\",\"inputs\":{\"env\":\"dev\",\"flag\":null},\"actor\":\"alice\",\"delivery_id\":\"d-1\"}"
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层的触发应答形状不对"
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "empty-delivery",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"delivery_id\": \"\", \"runs\": []}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/dispatch",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"repo\":\"octocat/hello\",\"ref\":\"main\",\"workflow\":\".github/workflows/ci.yml\",\"inputs\":{\"env\":\"dev\",\"flag\":null},\"actor\":\"alice\",\"delivery_id\":\"d-1\"}"
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层的触发应答形状不对"
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "runs-not-list",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"delivery_id\": \"d\", \"runs\": {}}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/dispatch",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"repo\":\"octocat/hello\",\"ref\":\"main\",\"workflow\":\".github/workflows/ci.yml\",\"inputs\":{\"env\":\"dev\",\"flag\":null},\"actor\":\"alice\",\"delivery_id\":\"d-1\"}"
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层的触发应答形状不对"
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "run-not-dict",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"delivery_id\": \"d\", \"runs\": [\"x\"]}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/dispatch",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"repo\":\"octocat/hello\",\"ref\":\"main\",\"workflow\":\".github/workflows/ci.yml\",\"inputs\":{\"env\":\"dev\",\"flag\":null},\"actor\":\"alice\",\"delivery_id\":\"d-1\"}"
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层的触发应答形状不对"
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "not-json",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/dispatch",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"repo\":\"octocat/hello\",\"ref\":\"main\",\"workflow\":\".github/workflows/ci.yml\",\"inputs\":{\"env\":\"dev\",\"flag\":null},\"actor\":\"alice\",\"delivery_id\":\"d-1\"}"
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层的应答不是 JSON"
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "problems",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     }
+    }
+   },
+   "response": {
+    "status": 422,
+    "body": "{\"detail\": [{\"loc\": [\"body\", \"inputs\", \"env\"], \"msg\": \"Input should be a valid string\", \"input\": \"SECRET-INPUT\"}]}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/dispatch",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"repo\":\"octocat/hello\",\"ref\":\"main\",\"workflow\":\".github/workflows/ci.yml\",\"inputs\":{\"env\":\"dev\",\"flag\":null},\"actor\":\"alice\",\"delivery_id\":\"d-1\"}"
+   },
+   "result": {
+    "error": {
+     "code": "dispatch_rejected",
+     "http_status": 422,
+     "message": "手动触发被接入层拒绝：inputs.env: Input should be a valid string"
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "plain",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     }
+    }
+   },
+   "response": {
+    "status": 400,
+    "body": "{\"detail\": \" bad ref \"}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/dispatch",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"repo\":\"octocat/hello\",\"ref\":\"main\",\"workflow\":\".github/workflows/ci.yml\",\"inputs\":{\"env\":\"dev\",\"flag\":null},\"actor\":\"alice\",\"delivery_id\":\"d-1\"}"
+   },
+   "result": {
+    "error": {
+     "code": "dispatch_rejected",
+     "http_status": 422,
+     "message": "手动触发被接入层拒绝：bad ref"
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "bare",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     }
+    }
+   },
+   "response": {
+    "status": 404,
+    "body": "",
+    "content_type": "text/plain"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/dispatch",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"repo\":\"octocat/hello\",\"ref\":\"main\",\"workflow\":\".github/workflows/ci.yml\",\"inputs\":{\"env\":\"dev\",\"flag\":null},\"actor\":\"alice\",\"delivery_id\":\"d-1\"}"
+   },
+   "result": {
+    "error": {
+     "code": "dispatch_rejected",
+     "http_status": 422,
+     "message": "手动触发被接入层拒绝（接入层返回 HTTP 404）"
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "conflict",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     }
+    }
+   },
+   "response": {
+    "status": 409,
+    "body": "{\"detail\": [\"a\", {\"loc\": [\"body\", \"x\"], \"msg\": \"m\"}]}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/dispatch",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"repo\":\"octocat/hello\",\"ref\":\"main\",\"workflow\":\".github/workflows/ci.yml\",\"inputs\":{\"env\":\"dev\",\"flag\":null},\"actor\":\"alice\",\"delivery_id\":\"d-1\"}"
+   },
+   "result": {
+    "error": {
+     "code": "dispatch_rejected",
+     "http_status": 422,
+     "message": "手动触发被接入层拒绝：a; x: m"
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "unauthorized",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     }
+    }
+   },
+   "response": {
+    "status": 401,
+    "body": "",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/dispatch",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"repo\":\"octocat/hello\",\"ref\":\"main\",\"workflow\":\".github/workflows/ci.yml\",\"inputs\":{\"env\":\"dev\",\"flag\":null},\"actor\":\"alice\",\"delivery_id\":\"d-1\"}"
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层没有正常应答（HTTP 401）"
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "server-error",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     }
+    }
+   },
+   "response": {
+    "status": 500,
+    "body": "oops",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/dispatch",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"repo\":\"octocat/hello\",\"ref\":\"main\",\"workflow\":\".github/workflows/ci.yml\",\"inputs\":{\"env\":\"dev\",\"flag\":null},\"actor\":\"alice\",\"delivery_id\":\"d-1\"}"
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层没有正常应答（HTTP 500）"
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "bad-problems",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     }
+    }
+   },
+   "response": {
+    "status": 500,
+    "body": "{\"detail\": [{\"loc\": null, \"msg\": \"m\"}]}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/dispatch",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"repo\":\"octocat/hello\",\"ref\":\"main\",\"workflow\":\".github/workflows/ci.yml\",\"inputs\":{\"env\":\"dev\",\"flag\":null},\"actor\":\"alice\",\"delivery_id\":\"d-1\"}"
+   },
+   "result": {
+    "raised": {
+     "class": "TypeError",
+     "message": "'NoneType' object is not iterable"
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "unreachable",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     }
+    }
+   },
+   "response": null,
+   "request": null,
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层不可达或没有按时应答"
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "provider",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     },
+     "provider": {
+      "kind": "str",
+      "value": "github"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"delivery_id\": \"d-1\", \"head_sha\": \"abc\", \"runs\": [{\"run_id\": \"11111111-2222-4333-8444-555555555555\", \"workflow\": \".github/workflows/ci.yml\"}], \"created\": 1}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/dispatch",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"repo\":\"octocat/hello\",\"ref\":\"main\",\"workflow\":\".github/workflows/ci.yml\",\"inputs\":{\"env\":\"dev\",\"flag\":null},\"actor\":\"alice\",\"delivery_id\":\"d-1\",\"provider\":\"github\"}"
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "delivery_id": {
+       "kind": "str",
+       "value": "d-1"
+      },
+      "head_sha": {
+       "kind": "str",
+       "value": "abc"
+      },
+      "runs": {
+       "kind": "list",
+       "value": [
+        {
+         "kind": "dict",
+         "value": {
+          "run_id": {
+           "kind": "str",
+           "value": "11111111-2222-4333-8444-555555555555"
+          },
+          "workflow": {
+           "kind": "str",
+           "value": ".github/workflows/ci.yml"
+          }
+         }
+        }
+       ]
+      },
+      "created": {
+       "kind": "int",
+       "value": "1"
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "dispatch",
+   "case": "provider-empty",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "octocat/hello"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "inputs": {
+      "kind": "dict",
+      "value": {
+       "env": {
+        "kind": "str",
+        "value": "dev"
+       },
+       "flag": {
+        "kind": "none",
+        "value": null
+       }
+      }
+     },
+     "actor": {
+      "kind": "str",
+      "value": "alice"
+     },
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     },
+     "provider": {
+      "kind": "str",
+      "value": ""
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"delivery_id\": \"d-1\", \"head_sha\": \"abc\", \"runs\": [{\"run_id\": \"11111111-2222-4333-8444-555555555555\", \"workflow\": \".github/workflows/ci.yml\"}], \"created\": 1}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/dispatch",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"repo\":\"octocat/hello\",\"ref\":\"main\",\"workflow\":\".github/workflows/ci.yml\",\"inputs\":{\"env\":\"dev\",\"flag\":null},\"actor\":\"alice\",\"delivery_id\":\"d-1\"}"
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "delivery_id": {
+       "kind": "str",
+       "value": "d-1"
+      },
+      "head_sha": {
+       "kind": "str",
+       "value": "abc"
+      },
+      "runs": {
+       "kind": "list",
+       "value": [
+        {
+         "kind": "dict",
+         "value": {
+          "run_id": {
+           "kind": "str",
+           "value": "11111111-2222-4333-8444-555555555555"
+          },
+          "workflow": {
+           "kind": "str",
+           "value": ".github/workflows/ci.yml"
+          }
+         }
+        }
+       ]
+      },
+      "created": {
+       "kind": "int",
+       "value": "1"
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "rerun",
+   "case": "ok",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     },
+     "actor": {
+      "kind": "str",
+      "value": "bob"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "rerun_of": {
+      "kind": "str",
+      "value": "11111111-2222-4333-8444-555555555555"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"delivery_id\": \"d-2\", \"runs\": [{\"run_id\": \"11111111-2222-4333-8444-555555555555\", \"workflow\": \".github/workflows/ci.yml\"}], \"created\": 1}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/deliveries/d-1/rerun",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"actor\":\"bob\",\"workflow\":\".github/workflows/ci.yml\",\"rerun_of\":\"11111111-2222-4333-8444-555555555555\"}"
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "delivery_id": {
+       "kind": "str",
+       "value": "d-2"
+      },
+      "head_sha": {
+       "kind": "str",
+       "value": ""
+      },
+      "runs": {
+       "kind": "list",
+       "value": [
+        {
+         "kind": "dict",
+         "value": {
+          "run_id": {
+           "kind": "str",
+           "value": "11111111-2222-4333-8444-555555555555"
+          },
+          "workflow": {
+           "kind": "str",
+           "value": ".github/workflows/ci.yml"
+          }
+         }
+        }
+       ]
+      },
+      "created": {
+       "kind": "int",
+       "value": "1"
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "rerun",
+   "case": "escaped",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "delivery_id": {
+      "kind": "str",
+      "value": "a/b..c d"
+     },
+     "actor": {
+      "kind": "str",
+      "value": "bob"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "rerun_of": {
+      "kind": "str",
+      "value": "11111111-2222-4333-8444-555555555555"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": "{\"delivery_id\": \"d-2\", \"runs\": [{\"run_id\": \"11111111-2222-4333-8444-555555555555\", \"workflow\": \".github/workflows/ci.yml\"}], \"created\": 1}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/deliveries/a/b..c d/rerun",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"actor\":\"bob\",\"workflow\":\".github/workflows/ci.yml\",\"rerun_of\":\"11111111-2222-4333-8444-555555555555\"}"
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "delivery_id": {
+       "kind": "str",
+       "value": "d-2"
+      },
+      "head_sha": {
+       "kind": "str",
+       "value": ""
+      },
+      "runs": {
+       "kind": "list",
+       "value": [
+        {
+         "kind": "dict",
+         "value": {
+          "run_id": {
+           "kind": "str",
+           "value": "11111111-2222-4333-8444-555555555555"
+          },
+          "workflow": {
+           "kind": "str",
+           "value": ".github/workflows/ci.yml"
+          }
+         }
+        }
+       ]
+      },
+      "created": {
+       "kind": "int",
+       "value": "1"
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "rerun",
+   "case": "not-found",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     },
+     "actor": {
+      "kind": "str",
+      "value": "bob"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "rerun_of": {
+      "kind": "str",
+      "value": "11111111-2222-4333-8444-555555555555"
+     }
+    }
+   },
+   "response": {
+    "status": 404,
+    "body": "{\"detail\": \"gone\"}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/deliveries/d-1/rerun",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"actor\":\"bob\",\"workflow\":\".github/workflows/ci.yml\",\"rerun_of\":\"11111111-2222-4333-8444-555555555555\"}"
+   },
+   "result": {
+    "error": {
+     "code": "not_found",
+     "http_status": 404,
+     "message": "这条运行所属的投递在接入层不存在，不能重新触发（接入层：gone）"
+    }
+   }
+  },
+  {
+   "call": "rerun",
+   "case": "not-replayable",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     },
+     "actor": {
+      "kind": "str",
+      "value": "bob"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "rerun_of": {
+      "kind": "str",
+      "value": "11111111-2222-4333-8444-555555555555"
+     }
+    }
+   },
+   "response": {
+    "status": 409,
+    "body": "{\"detail\": \"closed\"}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/deliveries/d-1/rerun",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"actor\":\"bob\",\"workflow\":\".github/workflows/ci.yml\",\"rerun_of\":\"11111111-2222-4333-8444-555555555555\"}"
+   },
+   "result": {
+    "error": {
+     "code": "run_not_replayable",
+     "http_status": 409,
+     "message": "这条运行不能重新触发（接入层：closed）"
+    }
+   }
+  },
+  {
+   "call": "rerun",
+   "case": "rejected",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     },
+     "actor": {
+      "kind": "str",
+      "value": "bob"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "rerun_of": {
+      "kind": "str",
+      "value": "11111111-2222-4333-8444-555555555555"
+     }
+    }
+   },
+   "response": {
+    "status": 422,
+    "body": "{\"detail\": [{\"loc\": [\"body\", \"actor\"], \"msg\": \"bad\"}]}",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/deliveries/d-1/rerun",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"actor\":\"bob\",\"workflow\":\".github/workflows/ci.yml\",\"rerun_of\":\"11111111-2222-4333-8444-555555555555\"}"
+   },
+   "result": {
+    "error": {
+     "code": "dispatch_rejected",
+     "http_status": 422,
+     "message": "重新触发被接入层拒绝：actor: bad"
+    }
+   }
+  },
+  {
+   "call": "rerun",
+   "case": "unauthorized",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     },
+     "actor": {
+      "kind": "str",
+      "value": "bob"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "rerun_of": {
+      "kind": "str",
+      "value": "11111111-2222-4333-8444-555555555555"
+     }
+    }
+   },
+   "response": {
+    "status": 403,
+    "body": "",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/deliveries/d-1/rerun",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"actor\":\"bob\",\"workflow\":\".github/workflows/ci.yml\",\"rerun_of\":\"11111111-2222-4333-8444-555555555555\"}"
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层没有正常应答（HTTP 403）"
+    }
+   }
+  },
+  {
+   "call": "rerun",
+   "case": "server-error",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     },
+     "actor": {
+      "kind": "str",
+      "value": "bob"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "rerun_of": {
+      "kind": "str",
+      "value": "11111111-2222-4333-8444-555555555555"
+     }
+    }
+   },
+   "response": {
+    "status": 502,
+    "body": "",
+    "content_type": "application/json"
+   },
+   "request": {
+    "method": "POST",
+    "path": "/v1/deliveries/d-1/rerun",
+    "query": "",
+    "bearer": true,
+    "content_type": "application/json",
+    "body": "{\"actor\":\"bob\",\"workflow\":\".github/workflows/ci.yml\",\"rerun_of\":\"11111111-2222-4333-8444-555555555555\"}"
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层没有正常应答（HTTP 502）"
+    }
+   }
+  },
+  {
+   "call": "rerun",
+   "case": "unreachable",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "delivery_id": {
+      "kind": "str",
+      "value": "d-1"
+     },
+     "actor": {
+      "kind": "str",
+      "value": "bob"
+     },
+     "workflow": {
+      "kind": "str",
+      "value": ".github/workflows/ci.yml"
+     },
+     "rerun_of": {
+      "kind": "str",
+      "value": "11111111-2222-4333-8444-555555555555"
+     }
+    }
+   },
+   "response": null,
+   "request": null,
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层不可达或没有按时应答"
+    }
+   }
+  }
+ ],
+ "archive": [
+  {
+   "case": "ok",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/main"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body_b64": "H4sIAHRhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlcw==",
+    "headers": {
+     "content-type": "application/gzip",
+     "content-length": "580",
+     "content-disposition": "attachment; filename=\"demo-main.tar.gz\"",
+     "x-ohpcd-archive-sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+     "x-ohpcd-archive-cache": "hit"
+    }
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=ohpcd%2Fdemo&ref=refs%2Fheads%2Fmain&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "ok": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/gzip",
+      "content-length": "580",
+      "content-disposition": "attachment; filename=\"demo-main.tar.gz\"",
+      "x-ohpcd-archive-sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+      "x-ohpcd-archive-cache": "hit"
+     },
+     "body": "H4sIAHRhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlcw=="
+    }
+   }
+  },
+  {
+   "case": "no-content-type",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/main"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body_b64": "H4sIAHRhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlcw=="
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=ohpcd%2Fdemo&ref=refs%2Fheads%2Fmain&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "ok": {
+     "status": 200,
+     "headers": {},
+     "body": "H4sIAHRhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlcw=="
+    }
+   }
+  },
+  {
+   "case": "empty-body",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/main"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body_b64": "",
+    "headers": {
+     "content-type": "application/gzip"
+    }
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=ohpcd%2Fdemo&ref=refs%2Fheads%2Fmain&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "ok": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/gzip"
+     },
+     "body": ""
+    }
+   }
+  },
+  {
+   "case": "pr",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/main"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     },
+     "pr": {
+      "kind": "int",
+      "value": "17"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body_b64": "H4sIAHRhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlcw=="
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=ohpcd%2Fdemo&ref=refs%2Fheads%2Fmain&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678&pr=17",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "ok": {
+     "status": 200,
+     "headers": {},
+     "body": "H4sIAHRhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlcw=="
+    }
+   }
+  },
+  {
+   "case": "provider",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/main"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     },
+     "pr": {
+      "kind": "int",
+      "value": "17"
+     },
+     "provider": {
+      "kind": "str",
+      "value": "github"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body_b64": "H4sIAHRhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlcw=="
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=ohpcd%2Fdemo&ref=refs%2Fheads%2Fmain&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678&pr=17&provider=github",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "ok": {
+     "status": 200,
+     "headers": {},
+     "body": "H4sIAHRhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlcw=="
+    }
+   }
+  },
+  {
+   "case": "provider-empty",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/main"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     },
+     "provider": {
+      "kind": "str",
+      "value": ""
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body_b64": "H4sIAHRhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlcw=="
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=ohpcd%2Fdemo&ref=refs%2Fheads%2Fmain&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "ok": {
+     "status": 200,
+     "headers": {},
+     "body": "H4sIAHRhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlcw=="
+    }
+   }
+  },
+  {
+   "case": "empty-ref",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": ""
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body_b64": "H4sIAHRhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlcw=="
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=ohpcd%2Fdemo&ref=&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "ok": {
+     "status": 200,
+     "headers": {},
+     "body": "H4sIAHRhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlcw=="
+    }
+   }
+  },
+  {
+   "case": "odd-name",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "o/r x"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/a&b+c"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body_b64": "H4sIAHRhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlcw=="
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=o%2Fr+x&ref=refs%2Fheads%2Fa%26b%2Bc&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "ok": {
+     "status": 200,
+     "headers": {},
+     "body": "H4sIAHRhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlc3Rhci1ieXRlcw=="
+    }
+   }
+  },
+  {
+   "case": "not-found",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/main"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     }
+    }
+   },
+   "response": {
+    "status": 404,
+    "body_b64": "eyJkZXRhaWwiOiAiZ2l0X2ZldGNoX2ZhaWxlZDogbm90IG91ciByZWYifQ==",
+    "headers": {
+     "content-type": "application/json"
+    }
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=ohpcd%2Fdemo&ref=refs%2Fheads%2Fmain&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "error": {
+     "code": "archive_unavailable",
+     "http_status": 404,
+     "message": "仓库或提交在托管平台上取不到（接入层：git_fetch_failed: not our ref）"
+    }
+   }
+  },
+  {
+   "case": "not-found-plain",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/main"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     }
+    }
+   },
+   "response": {
+    "status": 404,
+    "body_b64": "Z29uZQ==",
+    "headers": {
+     "content-type": "application/json"
+    }
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=ohpcd%2Fdemo&ref=refs%2Fheads%2Fmain&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "error": {
+     "code": "archive_unavailable",
+     "http_status": 404,
+     "message": "仓库或提交在托管平台上取不到"
+    }
+   }
+  },
+  {
+   "case": "rate-limited",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/main"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     }
+    }
+   },
+   "response": {
+    "status": 429,
+    "body_b64": "eyJkZXRhaWwiOiAic2xvdyBkb3duIn0=",
+    "headers": {
+     "content-type": "application/json"
+    }
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=ohpcd%2Fdemo&ref=refs%2Fheads%2Fmain&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "error": {
+     "code": "archive_rate_limited",
+     "http_status": 429,
+     "message": "取源码被接入层限流，请稍后再取：slow down"
+    }
+   }
+  },
+  {
+   "case": "rejected-400",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/main"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     }
+    }
+   },
+   "response": {
+    "status": 400,
+    "body_b64": "eyJkZXRhaWwiOiAic2hhIGlzIG5vdCBhIGNvbW1pdCJ9",
+    "headers": {
+     "content-type": "application/json"
+    }
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=ohpcd%2Fdemo&ref=refs%2Fheads%2Fmain&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "error": {
+     "code": "archive_rejected",
+     "http_status": 422,
+     "message": "取源码包被接入层拒绝：sha is not a commit"
+    }
+   }
+  },
+  {
+   "case": "rejected-422",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/main"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     }
+    }
+   },
+   "response": {
+    "status": 422,
+    "body_b64": "eyJkZXRhaWwiOiBbeyJsb2MiOiBbInF1ZXJ5IiwgInNoYSJdLCAibXNnIjogIklucHV0IHNob3VsZCBiZSBhIHZhbGlkIGNvbW1pdCJ9LCB7ImxvYyI6IFsicXVlcnkiLCAicmVwbyJdLCAibXNnIjogImJhZCByZXBvIn1dfQ==",
+    "headers": {
+     "content-type": "application/json"
+    }
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=ohpcd%2Fdemo&ref=refs%2Fheads%2Fmain&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "error": {
+     "code": "archive_rejected",
+     "http_status": 422,
+     "message": "取源码包被接入层拒绝：query.sha: Input should be a valid commit; query.repo: bad repo"
+    }
+   }
+  },
+  {
+   "case": "rejected-no-detail",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/main"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     }
+    }
+   },
+   "response": {
+    "status": 400,
+    "body_b64": "",
+    "headers": {}
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=ohpcd%2Fdemo&ref=refs%2Fheads%2Fmain&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "error": {
+     "code": "archive_rejected",
+     "http_status": 422,
+     "message": "取源码包被接入层拒绝（接入层返回 HTTP 400）"
+    }
+   }
+  },
+  {
+   "case": "unusable-500",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/main"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     }
+    }
+   },
+   "response": {
+    "status": 500,
+    "body_b64": "eyJkZXRhaWwiOiAibm8ifQ==",
+    "headers": {
+     "content-type": "application/json"
+    }
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=ohpcd%2Fdemo&ref=refs%2Fheads%2Fmain&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层没有正常应答（HTTP 500）"
+    }
+   }
+  },
+  {
+   "case": "unusable-502",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/main"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     }
+    }
+   },
+   "response": {
+    "status": 502,
+    "body_b64": "eyJkZXRhaWwiOiAibm8ifQ==",
+    "headers": {
+     "content-type": "application/json"
+    }
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=ohpcd%2Fdemo&ref=refs%2Fheads%2Fmain&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层没有正常应答（HTTP 502）"
+    }
+   }
+  },
+  {
+   "case": "unusable-503",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/main"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     }
+    }
+   },
+   "response": {
+    "status": 503,
+    "body_b64": "eyJkZXRhaWwiOiAibm8ifQ==",
+    "headers": {
+     "content-type": "application/json"
+    }
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=ohpcd%2Fdemo&ref=refs%2Fheads%2Fmain&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层没有正常应答（HTTP 503）"
+    }
+   }
+  },
+  {
+   "case": "unusable-302",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/main"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     }
+    }
+   },
+   "response": {
+    "status": 302,
+    "body_b64": "eyJkZXRhaWwiOiAibm8ifQ==",
+    "headers": {
+     "content-type": "application/json"
+    }
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=ohpcd%2Fdemo&ref=refs%2Fheads%2Fmain&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层没有正常应答（HTTP 302）"
+    }
+   }
+  },
+  {
+   "case": "unusable-401",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/main"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     }
+    }
+   },
+   "response": {
+    "status": 401,
+    "body_b64": "eyJkZXRhaWwiOiAibm8ifQ==",
+    "headers": {
+     "content-type": "application/json"
+    }
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=ohpcd%2Fdemo&ref=refs%2Fheads%2Fmain&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层没有正常应答（HTTP 401）"
+    }
+   }
+  },
+  {
+   "case": "unusable-403",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/main"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     }
+    }
+   },
+   "response": {
+    "status": 403,
+    "body_b64": "eyJkZXRhaWwiOiAibm8ifQ==",
+    "headers": {
+     "content-type": "application/json"
+    }
+   },
+   "request": {
+    "method": "GET",
+    "path": "/v1/repos/archive",
+    "query": "repo=ohpcd%2Fdemo&ref=refs%2Fheads%2Fmain&sha=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "bearer": true,
+    "accept_encoding": "identity",
+    "timeout": {
+     "connect": 10.0,
+     "read": 630.0,
+     "write": 10.0,
+     "pool": 10.0
+    }
+   },
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层没有正常应答（HTTP 403）"
+    }
+   }
+  },
+  {
+   "case": "unreachable",
+   "params": {
+    "kind": "dict",
+    "value": {
+     "repo": {
+      "kind": "str",
+      "value": "ohpcd/demo"
+     },
+     "ref": {
+      "kind": "str",
+      "value": "refs/heads/main"
+     },
+     "sha": {
+      "kind": "str",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+     }
+    }
+   },
+   "response": null,
+   "request": null,
+   "result": {
+    "error": {
+     "code": "ingress_unreachable",
+     "http_status": 502,
+     "message": "接入层不可达或没有按时应答"
+    }
+   }
+  }
+ ],
+ "resolve_inputs": [
+  {
+   "case": "empty",
+   "declared": [],
+   "given": {
+    "kind": "dict",
+    "value": {}
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {}
+    }
+   }
+  },
+  {
+   "case": "undeclared",
+   "declared": [],
+   "given": {
+    "kind": "dict",
+    "value": {
+     "x": {
+      "kind": "str",
+      "value": "1"
+     }
+    }
+   },
+   "result": {
+    "error": {
+     "code": "validation_error",
+     "http_status": 422,
+     "message": "inputs 里有工作流没有声明的参数：x"
+    }
+   }
+  },
+  {
+   "case": "undeclared-sorted",
+   "declared": [],
+   "given": {
+    "kind": "dict",
+    "value": {
+     "z": {
+      "kind": "str",
+      "value": "1"
+     },
+     "a": {
+      "kind": "str",
+      "value": "2"
+     }
+    }
+   },
+   "result": {
+    "error": {
+     "code": "validation_error",
+     "http_status": 422,
+     "message": "inputs 里有工作流没有声明的参数：a、z"
+    }
+   }
+  },
+  {
+   "case": "choice-ok",
+   "declared": [
+    {
+     "name": "env",
+     "description": "d",
+     "required": true,
+     "default": null,
+     "type": "choice",
+     "options": [
+      "dev",
+      "prod"
+     ]
+    },
+    {
+     "name": "flag",
+     "description": null,
+     "required": false,
+     "default": false,
+     "type": "boolean",
+     "options": null
+    },
+    {
+     "name": "num",
+     "description": null,
+     "required": false,
+     "default": 2,
+     "type": "number",
+     "options": null
+    },
+    {
+     "name": "text",
+     "description": null,
+     "required": false,
+     "default": null,
+     "type": "string",
+     "options": null
+    }
+   ],
+   "given": {
+    "kind": "dict",
+    "value": {
+     "env": {
+      "kind": "str",
+      "value": "dev"
+     }
+    }
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "env": {
+       "kind": "str",
+       "value": "dev"
+      },
+      "flag": {
+       "kind": "str",
+       "value": "false"
+      },
+      "num": {
+       "kind": "str",
+       "value": "2"
+      },
+      "text": {
+       "kind": "none",
+       "value": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "choice-bad",
+   "declared": [
+    {
+     "name": "env",
+     "description": "d",
+     "required": true,
+     "default": null,
+     "type": "choice",
+     "options": [
+      "dev",
+      "prod"
+     ]
+    }
+   ],
+   "given": {
+    "kind": "dict",
+    "value": {
+     "env": {
+      "kind": "str",
+      "value": "staging"
+     }
+    }
+   },
+   "result": {
+    "error": {
+     "code": "validation_error",
+     "http_status": 422,
+     "message": "输入参数 env 必须是以下之一：dev、prod"
+    }
+   }
+  },
+  {
+   "case": "choice-case",
+   "declared": [
+    {
+     "name": "env",
+     "description": "d",
+     "required": true,
+     "default": null,
+     "type": "choice",
+     "options": [
+      "dev",
+      "prod"
+     ]
+    }
+   ],
+   "given": {
+    "kind": "dict",
+    "value": {
+     "env": {
+      "kind": "str",
+      "value": "DEV"
+     }
+    }
+   },
+   "result": {
+    "error": {
+     "code": "validation_error",
+     "http_status": 422,
+     "message": "输入参数 env 必须是以下之一：dev、prod"
+    }
+   }
+  },
+  {
+   "case": "missing-required",
+   "declared": [
+    {
+     "name": "env",
+     "description": "d",
+     "required": true,
+     "default": null,
+     "type": "choice",
+     "options": [
+      "dev",
+      "prod"
+     ]
+    }
+   ],
+   "given": {
+    "kind": "dict",
+    "value": {}
+   },
+   "result": {
+    "error": {
+     "code": "validation_error",
+     "http_status": 422,
+     "message": "缺少必填的输入参数：env"
+    }
+   }
+  },
+  {
+   "case": "bool-text",
+   "declared": [
+    {
+     "name": "flag",
+     "description": null,
+     "required": false,
+     "default": false,
+     "type": "boolean",
+     "options": null
+    }
+   ],
+   "given": {
+    "kind": "dict",
+    "value": {
+     "flag": {
+      "kind": "str",
+      "value": " TRUE "
+     }
+    }
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "flag": {
+       "kind": "str",
+       "value": "true"
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "bool-raw",
+   "declared": [
+    {
+     "name": "flag",
+     "description": null,
+     "required": false,
+     "default": false,
+     "type": "boolean",
+     "options": null
+    }
+   ],
+   "given": {
+    "kind": "dict",
+    "value": {
+     "flag": {
+      "kind": "bool",
+      "value": false
+     }
+    }
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "flag": {
+       "kind": "str",
+       "value": "false"
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "bool-int",
+   "declared": [
+    {
+     "name": "flag",
+     "description": null,
+     "required": false,
+     "default": false,
+     "type": "boolean",
+     "options": null
+    }
+   ],
+   "given": {
+    "kind": "dict",
+    "value": {
+     "flag": {
+      "kind": "int",
+      "value": "1"
+     }
+    }
+   },
+   "result": {
+    "error": {
+     "code": "validation_error",
+     "http_status": 422,
+     "message": "输入参数 flag 必须是布尔值（true / false）"
+    }
+   }
+  },
+  {
+   "case": "number-int",
+   "declared": [
+    {
+     "name": "num",
+     "description": null,
+     "required": false,
+     "default": 2,
+     "type": "number",
+     "options": null
+    }
+   ],
+   "given": {
+    "kind": "dict",
+    "value": {
+     "num": {
+      "kind": "int",
+      "value": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    }
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "num": {
+       "kind": "str",
+       "value": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "number-float",
+   "declared": [
+    {
+     "name": "num",
+     "description": null,
+     "required": false,
+     "default": 2,
+     "type": "number",
+     "options": null
+    }
+   ],
+   "given": {
+    "kind": "dict",
+    "value": {
+     "num": {
+      "kind": "float",
+      "value": "1.5"
+     }
+    }
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "num": {
+       "kind": "str",
+       "value": "1.5"
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "number-text",
+   "declared": [
+    {
+     "name": "num",
+     "description": null,
+     "required": false,
+     "default": 2,
+     "type": "number",
+     "options": null
+    }
+   ],
+   "given": {
+    "kind": "dict",
+    "value": {
+     "num": {
+      "kind": "str",
+      "value": " 2e3 "
+     }
+    }
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "num": {
+       "kind": "str",
+       "value": "2e3"
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "number-bool",
+   "declared": [
+    {
+     "name": "num",
+     "description": null,
+     "required": false,
+     "default": 2,
+     "type": "number",
+     "options": null
+    }
+   ],
+   "given": {
+    "kind": "dict",
+    "value": {
+     "num": {
+      "kind": "bool",
+      "value": true
+     }
+    }
+   },
+   "result": {
+    "error": {
+     "code": "validation_error",
+     "http_status": 422,
+     "message": "输入参数 num 必须是数字"
+    }
+   }
+  },
+  {
+   "case": "number-nan",
+   "declared": [
+    {
+     "name": "num",
+     "description": null,
+     "required": false,
+     "default": 2,
+     "type": "number",
+     "options": null
+    }
+   ],
+   "given": {
+    "kind": "dict",
+    "value": {
+     "num": {
+      "kind": "float",
+      "value": "nan"
+     }
+    }
+   },
+   "result": {
+    "error": {
+     "code": "validation_error",
+     "http_status": 422,
+     "message": "输入参数 num 必须是数字"
+    }
+   }
+  },
+  {
+   "case": "number-bad",
+   "declared": [
+    {
+     "name": "num",
+     "description": null,
+     "required": false,
+     "default": 2,
+     "type": "number",
+     "options": null
+    }
+   ],
+   "given": {
+    "kind": "dict",
+    "value": {
+     "num": {
+      "kind": "str",
+      "value": "1x"
+     }
+    }
+   },
+   "result": {
+    "error": {
+     "code": "validation_error",
+     "http_status": 422,
+     "message": "输入参数 num 必须是数字"
+    }
+   }
+  },
+  {
+   "case": "string-int",
+   "declared": [
+    {
+     "name": "text",
+     "description": null,
+     "required": false,
+     "default": null,
+     "type": "string",
+     "options": null
+    }
+   ],
+   "given": {
+    "kind": "dict",
+    "value": {
+     "text": {
+      "kind": "int",
+      "value": "7"
+     }
+    }
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "text": {
+       "kind": "str",
+       "value": "7"
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "string-bool",
+   "declared": [
+    {
+     "name": "text",
+     "description": null,
+     "required": false,
+     "default": null,
+     "type": "string",
+     "options": null
+    }
+   ],
+   "given": {
+    "kind": "dict",
+    "value": {
+     "text": {
+      "kind": "bool",
+      "value": true
+     }
+    }
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "text": {
+       "kind": "str",
+       "value": "true"
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "string-default",
+   "declared": [
+    {
+     "name": "text",
+     "description": null,
+     "required": false,
+     "default": null,
+     "type": "string",
+     "options": null
+    }
+   ],
+   "given": {
+    "kind": "dict",
+    "value": {}
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "text": {
+       "kind": "none",
+       "value": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "null-is-default",
+   "declared": [
+    {
+     "name": "num",
+     "description": null,
+     "required": false,
+     "default": 2,
+     "type": "number",
+     "options": null
+    }
+   ],
+   "given": {
+    "kind": "dict",
+    "value": {
+     "num": {
+      "kind": "none",
+      "value": null
+     }
+    }
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "num": {
+       "kind": "str",
+       "value": "2"
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "many-problems",
+   "declared": [
+    {
+     "name": "env",
+     "description": "d",
+     "required": true,
+     "default": null,
+     "type": "choice",
+     "options": [
+      "dev",
+      "prod"
+     ]
+    },
+    {
+     "name": "num",
+     "description": null,
+     "required": false,
+     "default": 2,
+     "type": "number",
+     "options": null
+    }
+   ],
+   "given": {
+    "kind": "dict",
+    "value": {
+     "num": {
+      "kind": "str",
+      "value": "x"
+     }
+    }
+   },
+   "result": {
+    "error": {
+     "code": "validation_error",
+     "http_status": 422,
+     "message": "缺少必填的输入参数：env；输入参数 num 必须是数字"
+    }
+   }
+  }
+ ],
+ "describe": [
+  {
+   "case": "two",
+   "listing": {
+    "head_sha": "abc",
+    "ref": "main",
+    "items": [
+     {
+      "path": ".github/workflows/ci.yml",
+      "content": "name: CI\non:\n  workflow_dispatch:\n    inputs:\n      env:\n        type: choice\n        options: [dev]\n"
+     },
+     {
+      "path": "n.yml",
+      "content": "on: push\n"
+     }
+    ]
+   },
+   "requested_ref": "feat/x",
+   "ok": {
+    "kind": "dict",
+    "value": {
+     "ref": {
+      "kind": "str",
+      "value": "feat/x"
+     },
+     "head_sha": {
+      "kind": "str",
+      "value": "abc"
+     },
+     "items": {
+      "kind": "list",
+      "value": [
+       {
+        "kind": "dict",
+        "value": {
+         "workflow_path": {
+          "kind": "str",
+          "value": ".github/workflows/ci.yml"
+         },
+         "workflow_name": {
+          "kind": "str",
+          "value": "CI"
+         },
+         "manual": {
+          "kind": "bool",
+          "value": true
+         },
+         "inputs": {
+          "kind": "list",
+          "value": [
+           {
+            "kind": "dict",
+            "value": {
+             "name": {
+              "kind": "str",
+              "value": "env"
+             },
+             "description": {
+              "kind": "none",
+              "value": null
+             },
+             "required": {
+              "kind": "bool",
+              "value": false
+             },
+             "default": {
+              "kind": "none",
+              "value": null
+             },
+             "type": {
+              "kind": "str",
+              "value": "choice"
+             },
+             "options": {
+              "kind": "list",
+              "value": [
+               {
+                "kind": "str",
+                "value": "dev"
+               }
+              ]
+             }
+            }
+           }
+          ]
+         },
+         "error": {
+          "kind": "none",
+          "value": null
+         }
+        }
+       },
+       {
+        "kind": "dict",
+        "value": {
+         "workflow_path": {
+          "kind": "str",
+          "value": "n.yml"
+         },
+         "workflow_name": {
+          "kind": "none",
+          "value": null
+         },
+         "manual": {
+          "kind": "bool",
+          "value": false
+         },
+         "inputs": {
+          "kind": "list",
+          "value": []
+         },
+         "error": {
+          "kind": "none",
+          "value": null
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "case": "no-ref",
+   "listing": {
+    "head_sha": "abc",
+    "ref": "main",
+    "items": []
+   },
+   "requested_ref": null,
+   "ok": {
+    "kind": "dict",
+    "value": {
+     "ref": {
+      "kind": "str",
+      "value": "main"
+     },
+     "head_sha": {
+      "kind": "str",
+      "value": "abc"
+     },
+     "items": {
+      "kind": "list",
+      "value": []
+     }
+    }
+   }
+  },
+  {
+   "case": "no-listing-ref",
+   "listing": {
+    "head_sha": "abc",
+    "items": []
+   },
+   "requested_ref": null,
+   "ok": {
+    "kind": "dict",
+    "value": {
+     "ref": {
+      "kind": "none",
+      "value": null
+     },
+     "head_sha": {
+      "kind": "str",
+      "value": "abc"
+     },
+     "items": {
+      "kind": "list",
+      "value": []
+     }
+    }
+   }
+  },
+  {
+   "case": "broken-yaml",
+   "listing": {
+    "head_sha": "",
+    "ref": null,
+    "items": [
+     {
+      "path": "b.yml",
+      "content": "\t: :"
+     }
+    ]
+   },
+   "requested_ref": "r",
+   "ok": {
+    "kind": "dict",
+    "value": {
+     "ref": {
+      "kind": "str",
+      "value": "r"
+     },
+     "head_sha": {
+      "kind": "str",
+      "value": ""
+     },
+     "items": {
+      "kind": "list",
+      "value": [
+       {
+        "kind": "dict",
+        "value": {
+         "workflow_path": {
+          "kind": "str",
+          "value": "b.yml"
+         },
+         "workflow_name": {
+          "kind": "none",
+          "value": null
+         },
+         "manual": {
+          "kind": "bool",
+          "value": false
+         },
+         "inputs": {
+          "kind": "list",
+          "value": []
+         },
+         "error": {
+          "kind": "str",
+          "value": "workflow 不是合法 YAML：while scanning for the next token\nfound character '\\t' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    \t: :\n    ^"
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "case": "bad-name",
+   "listing": {
+    "head_sha": "",
+    "items": [
+     {
+      "path": "b.yml",
+      "content": "name: 1\non: workflow_dispatch\n"
+     }
+    ]
+   },
+   "requested_ref": "r",
+   "ok": {
+    "kind": "dict",
+    "value": {
+     "ref": {
+      "kind": "str",
+      "value": "r"
+     },
+     "head_sha": {
+      "kind": "str",
+      "value": ""
+     },
+     "items": {
+      "kind": "list",
+      "value": [
+       {
+        "kind": "dict",
+        "value": {
+         "workflow_path": {
+          "kind": "str",
+          "value": "b.yml"
+         },
+         "workflow_name": {
+          "kind": "none",
+          "value": null
+         },
+         "manual": {
+          "kind": "bool",
+          "value": false
+         },
+         "inputs": {
+          "kind": "list",
+          "value": []
+         },
+         "error": {
+          "kind": "str",
+          "value": "name 必须是字符串"
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "case": "bad-inputs",
+   "listing": {
+    "head_sha": "",
+    "items": [
+     {
+      "path": "b.yml",
+      "content": "on:\n  workflow_dispatch:\n    inputs: []\n"
+     }
+    ]
+   },
+   "requested_ref": "r",
+   "ok": {
+    "kind": "dict",
+    "value": {
+     "ref": {
+      "kind": "str",
+      "value": "r"
+     },
+     "head_sha": {
+      "kind": "str",
+      "value": ""
+     },
+     "items": {
+      "kind": "list",
+      "value": [
+       {
+        "kind": "dict",
+        "value": {
+         "workflow_path": {
+          "kind": "str",
+          "value": "b.yml"
+         },
+         "workflow_name": {
+          "kind": "none",
+          "value": null
+         },
+         "manual": {
+          "kind": "bool",
+          "value": false
+         },
+         "inputs": {
+          "kind": "list",
+          "value": []
+         },
+         "error": {
+          "kind": "str",
+          "value": "on.workflow_dispatch.inputs 必须是映射"
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "case": "no-name",
+   "listing": {
+    "head_sha": "",
+    "items": [
+     {
+      "path": "b.yml",
+      "content": "on: workflow_dispatch\nname: \"\"\n"
+     }
+    ]
+   },
+   "requested_ref": "r",
+   "ok": {
+    "kind": "dict",
+    "value": {
+     "ref": {
+      "kind": "str",
+      "value": "r"
+     },
+     "head_sha": {
+      "kind": "str",
+      "value": ""
+     },
+     "items": {
+      "kind": "list",
+      "value": [
+       {
+        "kind": "dict",
+        "value": {
+         "workflow_path": {
+          "kind": "str",
+          "value": "b.yml"
+         },
+         "workflow_name": {
+          "kind": "none",
+          "value": null
+         },
+         "manual": {
+          "kind": "bool",
+          "value": true
+         },
+         "inputs": {
+          "kind": "list",
+          "value": []
+         },
+         "error": {
+          "kind": "none",
+          "value": null
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "new_run_ref": [
+  {
+   "case": "one",
+   "result_body": {
+    "kind": "dict",
+    "value": {
+     "runs": {
+      "kind": "list",
+      "value": [
+       {
+        "kind": "dict",
+        "value": {
+         "run_id": {
+          "kind": "str",
+          "value": "11111111-2222-4333-8444-555555555555"
+         },
+         "workflow": {
+          "kind": "str",
+          "value": "a.yml"
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "what": "手动触发没有建立新的运行",
+   "workflow": {
+    "kind": "none",
+    "value": null
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "run_id": {
+       "kind": "str",
+       "value": "11111111-2222-4333-8444-555555555555"
+      },
+      "workflow": {
+       "kind": "str",
+       "value": "a.yml"
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "pick",
+   "result_body": {
+    "kind": "dict",
+    "value": {
+     "runs": {
+      "kind": "list",
+      "value": [
+       {
+        "kind": "dict",
+        "value": {
+         "run_id": {
+          "kind": "str",
+          "value": "11111111-2222-4333-8444-555555555555"
+         },
+         "workflow": {
+          "kind": "str",
+          "value": "a.yml"
+         }
+        }
+       },
+       {
+        "kind": "dict",
+        "value": {
+         "run_id": {
+          "kind": "str",
+          "value": "22222222-3333-4444-8555-666666666666"
+         },
+         "workflow": {
+          "kind": "str",
+          "value": "b.yml"
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "what": "手动触发没有建立新的运行",
+   "workflow": {
+    "kind": "str",
+    "value": "b.yml"
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "run_id": {
+       "kind": "str",
+       "value": "22222222-3333-4444-8555-666666666666"
+      },
+      "workflow": {
+       "kind": "str",
+       "value": "b.yml"
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "fallback",
+   "result_body": {
+    "kind": "dict",
+    "value": {
+     "runs": {
+      "kind": "list",
+      "value": [
+       {
+        "kind": "dict",
+        "value": {
+         "run_id": {
+          "kind": "str",
+          "value": "11111111-2222-4333-8444-555555555555"
+         },
+         "workflow": {
+          "kind": "str",
+          "value": "a.yml"
+         }
+        }
+       },
+       {
+        "kind": "dict",
+        "value": {
+         "run_id": {
+          "kind": "str",
+          "value": "22222222-3333-4444-8555-666666666666"
+         },
+         "workflow": {
+          "kind": "str",
+          "value": "b.yml"
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "what": "手动触发没有建立新的运行",
+   "workflow": {
+    "kind": "str",
+    "value": "zz.yml"
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "run_id": {
+       "kind": "str",
+       "value": "11111111-2222-4333-8444-555555555555"
+      },
+      "workflow": {
+       "kind": "str",
+       "value": "a.yml"
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "skip-empty",
+   "result_body": {
+    "kind": "dict",
+    "value": {
+     "runs": {
+      "kind": "list",
+      "value": [
+       {
+        "kind": "dict",
+        "value": {
+         "run_id": {
+          "kind": "str",
+          "value": ""
+         },
+         "workflow": {
+          "kind": "str",
+          "value": "x"
+         }
+        }
+       },
+       {
+        "kind": "dict",
+        "value": {
+         "run_id": {
+          "kind": "str",
+          "value": "11111111-2222-4333-8444-555555555555"
+         },
+         "workflow": {
+          "kind": "str",
+          "value": "a.yml"
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "what": "手动触发没有建立新的运行",
+   "workflow": {
+    "kind": "none",
+    "value": null
+   },
+   "result": {
+    "ok": {
+     "kind": "dict",
+     "value": {
+      "run_id": {
+       "kind": "str",
+       "value": "11111111-2222-4333-8444-555555555555"
+      },
+      "workflow": {
+       "kind": "str",
+       "value": "a.yml"
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "none-reason",
+   "result_body": {
+    "kind": "dict",
+    "value": {
+     "runs": {
+      "kind": "list",
+      "value": [
+       {
+        "kind": "dict",
+        "value": {
+         "workflow": {
+          "kind": "str",
+          "value": "x"
+         },
+         "reason": {
+          "kind": "str",
+          "value": "ref 解析不了"
+         }
+        }
+       },
+       {
+        "kind": "dict",
+        "value": {
+         "reason": {
+          "kind": "str",
+          "value": "托管平台超时"
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "what": "手动触发没有建立新的运行",
+   "workflow": {
+    "kind": "none",
+    "value": null
+   },
+   "result": {
+    "error": {
+     "code": "dispatch_rejected",
+     "http_status": 422,
+     "message": "手动触发没有建立新的运行（x：ref 解析不了；托管平台超时）"
+    }
+   }
+  },
+  {
+   "case": "none-error",
+   "result_body": {
+    "kind": "dict",
+    "value": {
+     "runs": {
+      "kind": "list",
+      "value": [
+       {
+        "kind": "dict",
+        "value": {
+         "error": {
+          "kind": "str",
+          "value": "不能手动运行"
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "what": "手动触发没有建立新的运行",
+   "workflow": {
+    "kind": "none",
+    "value": null
+   },
+   "result": {
+    "error": {
+     "code": "dispatch_rejected",
+     "http_status": 422,
+     "message": "手动触发没有建立新的运行（不能手动运行）"
+    }
+   }
+  },
+  {
+   "case": "none-quiet",
+   "result_body": {
+    "kind": "dict",
+    "value": {
+     "runs": {
+      "kind": "list",
+      "value": []
+     }
+    }
+   },
+   "what": "手动触发没有建立新的运行",
+   "workflow": {
+    "kind": "none",
+    "value": null
+   },
+   "result": {
+    "error": {
+     "code": "dispatch_rejected",
+     "http_status": 422,
+     "message": "手动触发没有建立新的运行"
+    }
+   }
+  }
+ ],
+ "text_of": [
+  {
+   "value": {
+    "kind": "bool",
+    "value": true
+   },
+   "text": "true"
+  },
+  {
+   "value": {
+    "kind": "bool",
+    "value": false
+   },
+   "text": "false"
+  },
+  {
+   "value": {
+    "kind": "int",
+    "value": "3"
+   },
+   "text": "3"
+  },
+  {
+   "value": {
+    "kind": "int",
+    "value": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "text": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "value": {
+    "kind": "float",
+    "value": "2.5"
+   },
+   "text": "2.5"
+  },
+  {
+   "value": {
+    "kind": "str",
+    "value": "x"
+   },
+   "text": "x"
+  },
+  {
+   "value": {
+    "kind": "none",
+    "value": null
+   },
+   "text": "None"
+  }
+ ],
+ "counts": {
+  "errors": 3,
+  "explain": 23,
+  "settings": 5,
+  "client": 54,
+  "archive": 21,
+  "resolve_inputs": 21,
+  "describe": 7,
+  "new_run_ref": 7,
+  "text_of": 7,
+  "client_outcomes": {
+   "TypeError": 1,
+   "dispatch_rejected": 5,
+   "ingress_unreachable": 23,
+   "not_found": 4,
+   "ok": 20,
+   "run_not_replayable": 1
+  },
+  "archive_outcomes": {
+   "archive_rate_limited": 1,
+   "archive_rejected": 3,
+   "archive_unavailable": 2,
+   "ingress_unreachable": 7,
+   "ok": 8
+  }
+ }
+}

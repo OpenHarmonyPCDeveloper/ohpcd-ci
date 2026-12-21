@@ -1,0 +1,2132 @@
+{
+ "python": "3.12.3",
+ "starlette": "1.10.0",
+ "float_repr": [
+  {
+   "in": "0.0",
+   "out": "0.0"
+  },
+  {
+   "in": "-0.0",
+   "out": "-0.0"
+  },
+  {
+   "in": "1.0",
+   "out": "1.0"
+  },
+  {
+   "in": "-1.5",
+   "out": "-1.5"
+  },
+  {
+   "in": "100.0",
+   "out": "100.0"
+  },
+  {
+   "in": "0.5",
+   "out": "0.5"
+  },
+  {
+   "in": "0.1",
+   "out": "0.1"
+  },
+  {
+   "in": "0.2",
+   "out": "0.2"
+  },
+  {
+   "in": "0.30000000000000004",
+   "out": "0.30000000000000004"
+  },
+  {
+   "in": "0.3333333333333333",
+   "out": "0.3333333333333333"
+  },
+  {
+   "in": "1e15",
+   "out": "1000000000000000.0"
+  },
+  {
+   "in": "1e16",
+   "out": "1e+16"
+  },
+  {
+   "in": "1234567890123456.0",
+   "out": "1234567890123456.0"
+  },
+  {
+   "in": "12345678901234568.0",
+   "out": "1.2345678901234568e+16"
+  },
+  {
+   "in": "9999999999999998.0",
+   "out": "9999999999999998.0"
+  },
+  {
+   "in": "1.1e16",
+   "out": "1.1e+16"
+  },
+  {
+   "in": "1E5",
+   "out": "100000.0"
+  },
+  {
+   "in": "1.0e0",
+   "out": "1.0"
+  },
+  {
+   "in": "1e0",
+   "out": "1.0"
+  },
+  {
+   "in": "1e-4",
+   "out": "0.0001"
+  },
+  {
+   "in": "1e-5",
+   "out": "1e-05"
+  },
+  {
+   "in": "1e-7",
+   "out": "1e-07"
+  },
+  {
+   "in": "1e-3",
+   "out": "0.001"
+  },
+  {
+   "in": "0.0001",
+   "out": "0.0001"
+  },
+  {
+   "in": "2.5e-5",
+   "out": "2.5e-05"
+  },
+  {
+   "in": "0.000123456789",
+   "out": "0.000123456789"
+  },
+  {
+   "in": "123.456",
+   "out": "123.456"
+  },
+  {
+   "in": "5e-324",
+   "out": "5e-324"
+  },
+  {
+   "in": "2.5e-324",
+   "out": "5e-324"
+  },
+  {
+   "in": "1e-323",
+   "out": "1e-323"
+  },
+  {
+   "in": "1e-320",
+   "out": "1e-320"
+  },
+  {
+   "in": "1e-310",
+   "out": "1e-310"
+  },
+  {
+   "in": "2.2250738585072014e-308",
+   "out": "2.2250738585072014e-308"
+  },
+  {
+   "in": "2.225073858507201e-308",
+   "out": "2.225073858507201e-308"
+  },
+  {
+   "in": "1e100",
+   "out": "1e+100"
+  },
+  {
+   "in": "1e-100",
+   "out": "1e-100"
+  },
+  {
+   "in": "1e22",
+   "out": "1e+22"
+  },
+  {
+   "in": "1e308",
+   "out": "1e+308"
+  },
+  {
+   "in": "1.7976931348623157e308",
+   "out": "1.7976931348623157e+308"
+  },
+  {
+   "in": "1e309",
+   "out": "inf"
+  },
+  {
+   "in": "1e400",
+   "out": "inf"
+  },
+  {
+   "in": "1e-400",
+   "out": "0.0"
+  },
+  {
+   "in": "-1e400",
+   "out": "-inf"
+  },
+  {
+   "in": "9007199254740992.0",
+   "out": "9007199254740992.0"
+  },
+  {
+   "in": "9007199254740993.0",
+   "out": "9007199254740992.0"
+  },
+  {
+   "in": "4503599627370497.0",
+   "out": "4503599627370497.0"
+  },
+  {
+   "in": "3.14",
+   "out": "3.14"
+  }
+ ],
+ "splitlines": [
+  {
+   "in": "",
+   "out": []
+  },
+  {
+   "in": "a",
+   "out": [
+    "a"
+   ]
+  },
+  {
+   "in": "\n",
+   "out": [
+    ""
+   ]
+  },
+  {
+   "in": "\n\n",
+   "out": [
+    "",
+    ""
+   ]
+  },
+  {
+   "in": "\n\n\n",
+   "out": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "in": "a\n",
+   "out": [
+    "a"
+   ]
+  },
+  {
+   "in": "\na",
+   "out": [
+    "",
+    "a"
+   ]
+  },
+  {
+   "in": "a\nb",
+   "out": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "in": "a\r\nb",
+   "out": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "in": "a\rb",
+   "out": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "in": "a\rb\r\nc",
+   "out": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "in": "a\r\n\r\nb",
+   "out": [
+    "a",
+    "",
+    "b"
+   ]
+  },
+  {
+   "in": "a\u000bb\fc",
+   "out": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "in": "a\u001cb\u001dc\u001ec",
+   "out": [
+    "a",
+    "b",
+    "c",
+    "c"
+   ]
+  },
+  {
+   "in": "a\u001fb",
+   "out": [
+    "a\u001fb"
+   ]
+  },
+  {
+   "in": "a\u0085b",
+   "out": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "in": "a\u2028b\u2029c",
+   "out": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "in": "a\r\u0085b",
+   "out": [
+    "a",
+    "",
+    "b"
+   ]
+  },
+  {
+   "in": "a\u0085\r\nb",
+   "out": [
+    "a",
+    "",
+    "b"
+   ]
+  },
+  {
+   "in": "\r\n\r",
+   "out": [
+    "",
+    ""
+   ]
+  },
+  {
+   "in": "\r\r\n",
+   "out": [
+    "",
+    ""
+   ]
+  },
+  {
+   "in": " \n ",
+   "out": [
+    " ",
+    " "
+   ]
+  },
+  {
+   "in": "a\n \nb",
+   "out": [
+    "a",
+    " ",
+    "b"
+   ]
+  },
+  {
+   "in": "\u00a0a",
+   "out": [
+    "\u00a0a"
+   ]
+  },
+  {
+   "in": "a\rb\n",
+   "out": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "in": "\ud83d\ude00\n\ud83d\ude00",
+   "out": [
+    "\ud83d\ude00",
+    "\ud83d\ude00"
+   ]
+  },
+  {
+   "in": "\u000b",
+   "out": [
+    ""
+   ]
+  },
+  {
+   "in": "\u001c\u001c",
+   "out": [
+    "",
+    ""
+   ]
+  },
+  {
+   "in": "x\u000b",
+   "out": [
+    "x"
+   ]
+  },
+  {
+   "in": "\u001e",
+   "out": [
+    ""
+   ]
+  },
+  {
+   "in": "a\u000b\u000bb",
+   "out": [
+    "a",
+    "",
+    "b"
+   ]
+  },
+  {
+   "in": "line1\r\nline2\r\n",
+   "out": [
+    "line1",
+    "line2"
+   ]
+  },
+  {
+   "in": "\n\r",
+   "out": [
+    "",
+    ""
+   ]
+  },
+  {
+   "in": "\r\n\n\r",
+   "out": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "in": "mixed\r\n\u0085\u2028\n",
+   "out": [
+    "mixed",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "in": "a\f\f\rb",
+   "out": [
+    "a",
+    "",
+    "",
+    "b"
+   ]
+  },
+  {
+   "in": "trailing  ",
+   "out": [
+    "trailing  "
+   ]
+  },
+  {
+   "in": "\u2028",
+   "out": [
+    ""
+   ]
+  },
+  {
+   "in": "\u2029\u2029",
+   "out": [
+    "",
+    ""
+   ]
+  },
+  {
+   "in": "\u2028\r\n",
+   "out": [
+    "",
+    ""
+   ]
+  },
+  {
+   "in": "a\u0085",
+   "out": [
+    "a"
+   ]
+  },
+  {
+   "in": "\u0085",
+   "out": [
+    ""
+   ]
+  },
+  {
+   "in": "a\n\n\nb",
+   "out": [
+    "a",
+    "",
+    "",
+    "b"
+   ]
+  },
+  {
+   "in": "a\r\rb",
+   "out": [
+    "a",
+    "",
+    "b"
+   ]
+  }
+ ],
+ "decode_replace": [
+  {
+   "in": "",
+   "out": ""
+  },
+  {
+   "in": "616263",
+   "out": "abc"
+  },
+  {
+   "in": "c3a9",
+   "out": "\u00e9"
+  },
+  {
+   "in": "ff",
+   "out": "\ufffd"
+  },
+  {
+   "in": "c3",
+   "out": "\ufffd"
+  },
+  {
+   "in": "e4b8",
+   "out": "\ufffd"
+  },
+  {
+   "in": "e4e4b8",
+   "out": "\ufffd\ufffd"
+  },
+  {
+   "in": "eda080",
+   "out": "\ufffd\ufffd\ufffd"
+  },
+  {
+   "in": "eda080edb080",
+   "out": "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd"
+  },
+  {
+   "in": "c080",
+   "out": "\ufffd\ufffd"
+  },
+  {
+   "in": "e08080",
+   "out": "\ufffd\ufffd\ufffd"
+  },
+  {
+   "in": "f09f9880",
+   "out": "\ud83d\ude00"
+  },
+  {
+   "in": "f09f98",
+   "out": "\ufffd"
+  },
+  {
+   "in": "f4908080",
+   "out": "\ufffd\ufffd\ufffd\ufffd"
+  },
+  {
+   "in": "f5808080",
+   "out": "\ufffd\ufffd\ufffd\ufffd"
+  },
+  {
+   "in": "e09f80",
+   "out": "\ufffd\ufffd\ufffd"
+  },
+  {
+   "in": "c2",
+   "out": "\ufffd"
+  },
+  {
+   "in": "618062",
+   "out": "a\ufffdb"
+  },
+  {
+   "in": "f0808080",
+   "out": "\ufffd\ufffd\ufffd\ufffd"
+  },
+  {
+   "in": "efbfbd",
+   "out": "\ufffd"
+  },
+  {
+   "in": "e4b8ade4b8e69687",
+   "out": "\u4e2d\ufffd\u6587"
+  },
+  {
+   "in": "e180",
+   "out": "\ufffd"
+  },
+  {
+   "in": "f09f",
+   "out": "\ufffd"
+  },
+  {
+   "in": "f09f988080",
+   "out": "\ud83d\ude00\ufffd"
+  },
+  {
+   "in": "e4b861",
+   "out": "\ufffda"
+  },
+  {
+   "in": "61e462",
+   "out": "a\ufffdb"
+  },
+  {
+   "in": "ed9fbf",
+   "out": "\ud7ff"
+  },
+  {
+   "in": "ee8080",
+   "out": "\ue000"
+  },
+  {
+   "in": "f0908080",
+   "out": "\ud800\udc00"
+  },
+  {
+   "in": "f48fbfbf",
+   "out": "\udbff\udfff"
+  },
+  {
+   "in": "f48fbfc0",
+   "out": "\ufffd\ufffd"
+  },
+  {
+   "in": "fe",
+   "out": "\ufffd"
+  },
+  {
+   "in": "c2c2",
+   "out": "\ufffd\ufffd"
+  },
+  {
+   "in": "e4e4e4b8",
+   "out": "\ufffd\ufffd\ufffd"
+  },
+  {
+   "in": "f09f98e4",
+   "out": "\ufffd\ufffd"
+  },
+  {
+   "in": "e0a080",
+   "out": "\u0800"
+  },
+  {
+   "in": "e180c3",
+   "out": "\ufffd\ufffd"
+  },
+  {
+   "in": "808080",
+   "out": "\ufffd\ufffd\ufffd"
+  },
+  {
+   "in": "c2a0",
+   "out": "\u00a0"
+  },
+  {
+   "in": "edafbf",
+   "out": "\ufffd\ufffd\ufffd"
+  },
+  {
+   "in": "edb080",
+   "out": "\ufffd\ufffd\ufffd"
+  },
+  {
+   "in": "f0809080",
+   "out": "\ufffd\ufffd\ufffd\ufffd"
+  },
+  {
+   "in": "f880808080",
+   "out": "\ufffd\ufffd\ufffd\ufffd\ufffd"
+  },
+  {
+   "in": "c2e4b8",
+   "out": "\ufffd\ufffd"
+  },
+  {
+   "in": "e4b880",
+   "out": "\u4e00"
+  },
+  {
+   "in": "c3bf",
+   "out": "\u00ff"
+  },
+  {
+   "in": "f0bfbfbf",
+   "out": "\ud8bf\udfff"
+  },
+  {
+   "in": "f0bfbfbfbf",
+   "out": "\ud8bf\udfff\ufffd"
+  },
+  {
+   "in": "e0bfbf",
+   "out": "\u0fff"
+  },
+  {
+   "in": "dfbf",
+   "out": "\u07ff"
+  },
+  {
+   "in": "eaafbf",
+   "out": "\uabff"
+  },
+  {
+   "in": "f19f9880",
+   "out": "\ud93d\ude00"
+  },
+  {
+   "in": "f09fbfbf",
+   "out": "\ud83f\udfff"
+  }
+ ],
+ "repr": [
+  {
+   "in": "",
+   "out": "''"
+  },
+  {
+   "in": "abc",
+   "out": "'abc'"
+  },
+  {
+   "in": "it's",
+   "out": "\"it's\""
+  },
+  {
+   "in": "say \"hi\"",
+   "out": "'say \"hi\"'"
+  },
+  {
+   "in": "both ' and \"",
+   "out": "'both \\' and \"'"
+  },
+  {
+   "in": "back\\slash",
+   "out": "'back\\\\slash'"
+  },
+  {
+   "in": "tab\there",
+   "out": "'tab\\there'"
+  },
+  {
+   "in": "new\nline",
+   "out": "'new\\nline'"
+  },
+  {
+   "in": "ret\rurn",
+   "out": "'ret\\rurn'"
+  },
+  {
+   "in": "\u0000\u0001\u0007\b\u000b\f\u001b\u001f\u007f",
+   "out": "'\\x00\\x01\\x07\\x08\\x0b\\x0c\\x1b\\x1f\\x7f'"
+  },
+  {
+   "in": "\u0080\u009f",
+   "out": "'\\x80\\x9f'"
+  },
+  {
+   "in": "\u00a0",
+   "out": "'\\xa0'"
+  },
+  {
+   "in": "\u00ad",
+   "out": "'\\xad'"
+  },
+  {
+   "in": "\u200b",
+   "out": "'\\u200b'"
+  },
+  {
+   "in": "\u2028",
+   "out": "'\\u2028'"
+  },
+  {
+   "in": "\u2029",
+   "out": "'\\u2029'"
+  },
+  {
+   "in": "\u3000",
+   "out": "'\\u3000'"
+  },
+  {
+   "in": " ",
+   "out": "' '"
+  },
+  {
+   "in": "\u4e2d\u6587",
+   "out": "'\u4e2d\u6587'"
+  },
+  {
+   "in": "\ud83d\ude00",
+   "out": "'\ud83d\ude00'"
+  },
+  {
+   "in": "e\u0301",
+   "out": "'e\u0301'"
+  },
+  {
+   "in": "\u2060",
+   "out": "'\\u2060'"
+  },
+  {
+   "in": "\ufeff",
+   "out": "'\\ufeff'"
+  },
+  {
+   "in": "\u0378",
+   "out": "'\\u0378'"
+  },
+  {
+   "in": "\ue000",
+   "out": "'\\ue000'"
+  },
+  {
+   "in": "a'b\"c",
+   "out": "'a\\'b\"c'"
+  },
+  {
+   "in": "'\\'",
+   "out": "\"'\\\\'\""
+  },
+  {
+   "in": "\"",
+   "out": "'\"'"
+  },
+  {
+   "in": "'",
+   "out": "\"'\""
+  },
+  {
+   "in": "\\",
+   "out": "'\\\\'"
+  },
+  {
+   "in": "'\\''",
+   "out": "\"'\\\\''\""
+  },
+  {
+   "in": "a\u0085b",
+   "out": "'a\\x85b'"
+  },
+  {
+   "in": "\u1680",
+   "out": "'\\u1680'"
+  },
+  {
+   "in": "\u2007",
+   "out": "'\\u2007'"
+  },
+  {
+   "in": "a\u2000b\u200a",
+   "out": "'a\\u2000b\\u200a'"
+  },
+  {
+   "in": "\u200c",
+   "out": "'\\u200c'"
+  },
+  {
+   "in": "\udb40\udc01",
+   "out": "'\\U000e0001'"
+  },
+  {
+   "in": "\u2065",
+   "out": "'\\u2065'"
+  },
+  {
+   "in": "line\r\n",
+   "out": "'line\\r\\n'"
+  },
+  {
+   "in": "\u001c",
+   "out": "'\\x1c'"
+  },
+  {
+   "in": "0\u20e3",
+   "out": "'0\u20e3'"
+  },
+  {
+   "in": "\udbff\udffd",
+   "out": "'\\U0010fffd'"
+  },
+  {
+   "in": "x'y",
+   "out": "\"x'y\""
+  },
+  {
+   "in": "x\"y",
+   "out": "'x\"y'"
+  },
+  {
+   "in": "x'y\"z",
+   "out": "'x\\'y\"z'"
+  },
+  {
+   "in": "'\"",
+   "out": "'\\'\"'"
+  },
+  {
+   "in": "\ud800",
+   "out": "'\\ud800'"
+  },
+  {
+   "in": "a\udfffb",
+   "out": "'a\\udfffb'"
+  },
+  {
+   "in": "\udbff\udfff",
+   "out": "'\\U0010ffff'"
+  },
+  {
+   "in": "\udbff\udffe",
+   "out": "'\\U0010fffe'"
+  },
+  {
+   "in": "\u180e",
+   "out": "'\\u180e'"
+  },
+  {
+   "in": "\u061c",
+   "out": "'\\u061c'"
+  },
+  {
+   "in": "\u2066",
+   "out": "'\\u2066'"
+  },
+  {
+   "in": "\u034f",
+   "out": "'\u034f'"
+  },
+  {
+   "in": "\u200e",
+   "out": "'\\u200e'"
+  },
+  {
+   "in": "\udb40\udd00",
+   "out": "'\udb40\udd00'"
+  },
+  {
+   "in": "\uffff",
+   "out": "'\\uffff'"
+  },
+  {
+   "in": "\ud83d\ude00\ud83d\ude00",
+   "out": "'\ud83d\ude00\ud83d\ude00'"
+  }
+ ],
+ "strip": [
+  {
+   "in": "",
+   "out": ""
+  },
+  {
+   "in": "  ",
+   "out": ""
+  },
+  {
+   "in": " a ",
+   "out": "a"
+  },
+  {
+   "in": "\t\n\r\u000b\f\u001c\u001d\u001e\u001f a \u001c",
+   "out": "a"
+  },
+  {
+   "in": "\u00a0a\u00a0",
+   "out": "a"
+  },
+  {
+   "in": "\u2003a\u2028",
+   "out": "a"
+  },
+  {
+   "in": "\ufeffa\ufeff",
+   "out": "\ufeffa\ufeff"
+  },
+  {
+   "in": "\u0085a\u0085",
+   "out": "a"
+  },
+  {
+   "in": "a\u000bb",
+   "out": "a\u000bb"
+  },
+  {
+   "in": "\u001fa",
+   "out": "a"
+  },
+  {
+   "in": "\u00a0",
+   "out": ""
+  },
+  {
+   "in": "\u4e2d\u6587 ",
+   "out": "\u4e2d\u6587"
+  },
+  {
+   "in": "a\u3000",
+   "out": "a"
+  },
+  {
+   "in": "\u200ba",
+   "out": "\u200ba"
+  },
+  {
+   "in": "\r\n\t a",
+   "out": "a"
+  },
+  {
+   "in": "\u001c\u001c",
+   "out": ""
+  },
+  {
+   "in": "\u1680x\u2007",
+   "out": "x"
+  }
+ ],
+ "isspace": [
+  {
+   "in": "\t",
+   "out": true
+  },
+  {
+   "in": "\n",
+   "out": true
+  },
+  {
+   "in": "\u000b",
+   "out": true
+  },
+  {
+   "in": "\f",
+   "out": true
+  },
+  {
+   "in": "\r",
+   "out": true
+  },
+  {
+   "in": "\u001c",
+   "out": true
+  },
+  {
+   "in": "\u001d",
+   "out": true
+  },
+  {
+   "in": "\u001e",
+   "out": true
+  },
+  {
+   "in": "\u001f",
+   "out": true
+  },
+  {
+   "in": " ",
+   "out": true
+  },
+  {
+   "in": "\u0085",
+   "out": true
+  },
+  {
+   "in": "\u00a0",
+   "out": true
+  },
+  {
+   "in": "\u1680",
+   "out": true
+  },
+  {
+   "in": "\u2000",
+   "out": true
+  },
+  {
+   "in": "\u200a",
+   "out": true
+  },
+  {
+   "in": "\u200b",
+   "out": false
+  },
+  {
+   "in": "\u2028",
+   "out": true
+  },
+  {
+   "in": "\u2029",
+   "out": true
+  },
+  {
+   "in": "\u202f",
+   "out": true
+  },
+  {
+   "in": "\u205f",
+   "out": true
+  },
+  {
+   "in": "\u3000",
+   "out": true
+  },
+  {
+   "in": "\ufeff",
+   "out": false
+  },
+  {
+   "in": "a",
+   "out": false
+  },
+  {
+   "in": "\u2003",
+   "out": true
+  },
+  {
+   "in": "",
+   "out": false
+  },
+  {
+   "in": "  ",
+   "out": true
+  },
+  {
+   "in": "\u0000",
+   "out": false
+  }
+ ],
+ "query": [
+  {
+   "raw": "6c696d69743d35",
+   "key": "limit",
+   "present": true,
+   "value": "5"
+  },
+  {
+   "raw": "",
+   "key": "limit",
+   "present": false
+  },
+  {
+   "raw": "6c696d6974",
+   "key": "limit",
+   "present": true,
+   "value": ""
+  },
+  {
+   "raw": "6c696d69743d",
+   "key": "limit",
+   "present": true,
+   "value": ""
+  },
+  {
+   "raw": "783d31266c696d69743d32",
+   "key": "limit",
+   "present": true,
+   "value": "2"
+  },
+  {
+   "raw": "6c696d69743d31266c696d69743d39",
+   "key": "limit",
+   "present": true,
+   "value": "9"
+  },
+  {
+   "raw": "6c696d69743d2b32",
+   "key": "limit",
+   "present": true,
+   "value": " 2"
+  },
+  {
+   "raw": "6c696d69743d25324232",
+   "key": "limit",
+   "present": true,
+   "value": "+2"
+  },
+  {
+   "raw": "6c696d69743d6125323062",
+   "key": "limit",
+   "present": true,
+   "value": "a b"
+  },
+  {
+   "raw": "6c696d69743d257a7a",
+   "key": "limit",
+   "present": true,
+   "value": "%zz"
+  },
+  {
+   "raw": "6c696d69743d2532",
+   "key": "limit",
+   "present": true,
+   "value": "%2"
+  },
+  {
+   "raw": "6c696d69743d254731",
+   "key": "limit",
+   "present": true,
+   "value": "%G1"
+  },
+  {
+   "raw": "6c696d69743d254439254131",
+   "key": "limit",
+   "present": true,
+   "value": "\u0661"
+  },
+  {
+   "raw": "6c696d69743d254646",
+   "key": "limit",
+   "present": true,
+   "value": "\ufffd"
+  },
+  {
+   "raw": "6c696d69743d254534254238",
+   "key": "limit",
+   "present": true,
+   "value": "\ufffd"
+  },
+  {
+   "raw": "6c696d69743d25253332253336",
+   "key": "limit",
+   "present": true,
+   "value": "%26"
+  },
+  {
+   "raw": "6c696d69743d313b32",
+   "key": "limit",
+   "present": true,
+   "value": "1;2"
+  },
+  {
+   "raw": "6c696d253639743d35",
+   "key": "limit",
+   "present": true,
+   "value": "5"
+  },
+  {
+   "raw": "6c696d69743d3526",
+   "key": "limit",
+   "present": true,
+   "value": "5"
+  },
+  {
+   "raw": "266c696d69743d35",
+   "key": "limit",
+   "present": true,
+   "value": "5"
+  },
+  {
+   "raw": "26266c696d69743d352626",
+   "key": "limit",
+   "present": true,
+   "value": "5"
+  },
+  {
+   "raw": "4c494d49543d35",
+   "key": "limit",
+   "present": false
+  },
+  {
+   "raw": "6c696d69743d253030",
+   "key": "limit",
+   "present": true,
+   "value": "\u0000"
+  },
+  {
+   "raw": "6c696d69743d2b",
+   "key": "limit",
+   "present": true,
+   "value": " "
+  },
+  {
+   "raw": "6c696d69743d253262253242",
+   "key": "limit",
+   "present": true,
+   "value": "++"
+  },
+  {
+   "raw": "6c696d69743d256333256139",
+   "key": "limit",
+   "present": true,
+   "value": "\u00e9"
+  },
+  {
+   "raw": "6c696d69743dc3a9",
+   "key": "limit",
+   "present": true,
+   "value": "\u00c3\u00a9"
+  },
+  {
+   "raw": "6c696d69743d254333254139",
+   "key": "limit",
+   "present": true,
+   "value": "\u00e9"
+  },
+  {
+   "raw": "6c696d69743d61c3a962",
+   "key": "limit",
+   "present": true,
+   "value": "a\u00c3\u00a9b"
+  },
+  {
+   "raw": "6c696d69743d256534256238ad",
+   "key": "limit",
+   "present": true,
+   "value": "\ufffd\u00ad"
+  },
+  {
+   "raw": "6c696d69743deda080",
+   "key": "limit",
+   "present": true,
+   "value": "\u00ed\u00a0\u0080"
+  },
+  {
+   "raw": "6c696d69743d25454425413080",
+   "key": "limit",
+   "present": true,
+   "value": "\ufffd\ufffd\u0080"
+  },
+  {
+   "raw": "6c696d69743d256564256130253830",
+   "key": "limit",
+   "present": true,
+   "value": "\ufffd\ufffd\ufffd"
+  },
+  {
+   "raw": "6c696d69743d254333254139256333",
+   "key": "limit",
+   "present": true,
+   "value": "\u00e9\ufffd"
+  },
+  {
+   "raw": "6c696d69743dc3a925323078",
+   "key": "limit",
+   "present": true,
+   "value": "\u00c3\u00a9 x"
+  },
+  {
+   "raw": "6c696d69743d254534254238254144254536253936253837",
+   "key": "limit",
+   "present": true,
+   "value": "\u4e2d\u6587"
+  },
+  {
+   "raw": "6c696d69743d612562",
+   "key": "limit",
+   "present": true,
+   "value": "a%b"
+  },
+  {
+   "raw": "6c696d69743d25",
+   "key": "limit",
+   "present": true,
+   "value": "%"
+  },
+  {
+   "raw": "6c696d69743d2525",
+   "key": "limit",
+   "present": true,
+   "value": "%%"
+  },
+  {
+   "raw": "6c696d69743d2525253230",
+   "key": "limit",
+   "present": true,
+   "value": "%% "
+  },
+  {
+   "raw": "6c696d69743d253247",
+   "key": "limit",
+   "present": true,
+   "value": "%2G"
+  },
+  {
+   "raw": "6c696d69743d253064253061",
+   "key": "limit",
+   "present": true,
+   "value": "\r\n"
+  },
+  {
+   "raw": "6c696d69743d253266",
+   "key": "limit",
+   "present": true,
+   "value": "/"
+  },
+  {
+   "raw": "6c696d69743d253236",
+   "key": "limit",
+   "present": true,
+   "value": "&"
+  },
+  {
+   "raw": "6c696d69743d253344",
+   "key": "limit",
+   "present": true,
+   "value": "="
+  },
+  {
+   "raw": "6c696d69743d253235",
+   "key": "limit",
+   "present": true,
+   "value": "%"
+  },
+  {
+   "raw": "783d6c696d69743d35",
+   "key": "limit",
+   "present": false
+  },
+  {
+   "raw": "6c696d69743d783d35",
+   "key": "limit",
+   "present": true,
+   "value": "x=5"
+  },
+  {
+   "raw": "6c696d69743d3d35",
+   "key": "limit",
+   "present": true,
+   "value": "=5"
+  },
+  {
+   "raw": "613d31266c696d69743d3326623d6c696d6974",
+   "key": "limit",
+   "present": true,
+   "value": "3"
+  },
+  {
+   "raw": "6c696d69743d254333254139264333a93d31",
+   "key": "limit",
+   "present": true,
+   "value": "\u00e9"
+  },
+  {
+   "raw": "6c696d69743d254630253946253938253830",
+   "key": "limit",
+   "present": true,
+   "value": "\ud83d\ude00"
+  },
+  {
+   "raw": "6c696d69743d254630253946253938",
+   "key": "limit",
+   "present": true,
+   "value": "\ufffd"
+  },
+  {
+   "raw": "6c696d69743d25463025394625393825383080",
+   "key": "limit",
+   "present": true,
+   "value": "\ud83d\ude00\u0080"
+  },
+  {
+   "raw": "6c696d69743d254333a9c3",
+   "key": "limit",
+   "present": true,
+   "value": "\ufffd\u00a9\u00c3"
+  },
+  {
+   "raw": "6c696d69743dc3a9253431",
+   "key": "limit",
+   "present": true,
+   "value": "\u00c3\u00a9A"
+  },
+  {
+   "raw": "6c696d69743d253431c3a9253432",
+   "key": "limit",
+   "present": true,
+   "value": "A\u00c3\u00a9B"
+  },
+  {
+   "raw": "6c696d69743d256666256665",
+   "key": "limit",
+   "present": true,
+   "value": "\ufffd\ufffd"
+  },
+  {
+   "raw": "6c696d69743d612b622b63",
+   "key": "limit",
+   "present": true,
+   "value": "a b c"
+  },
+  {
+   "raw": "6c696d69743d2545342542382541442b",
+   "key": "limit",
+   "present": true,
+   "value": "\u4e2d "
+  },
+  {
+   "raw": "6c2536396d253639743d37",
+   "key": "limit",
+   "present": true,
+   "value": "7"
+  },
+  {
+   "raw": "6c696d69742b3d38",
+   "key": "limit",
+   "present": false
+  },
+  {
+   "raw": "253663696d69743d39",
+   "key": "limit",
+   "present": true,
+   "value": "9"
+  },
+  {
+   "raw": "6c696d69743d254239",
+   "key": "limit",
+   "present": true,
+   "value": "\ufffd"
+  },
+  {
+   "raw": "6c696d69743d254130",
+   "key": "limit",
+   "present": true,
+   "value": "\ufffd"
+  },
+  {
+   "raw": "6c696d69743d254332254130",
+   "key": "limit",
+   "present": true,
+   "value": "\u00a0"
+  },
+  {
+   "raw": "6c696d69743d254532253830253842",
+   "key": "limit",
+   "present": true,
+   "value": "\u200b"
+  },
+  {
+   "raw": "6c696d69743d254546254242254246",
+   "key": "limit",
+   "present": true,
+   "value": "\ufeff"
+  },
+  {
+   "raw": "6c696d69743d254332",
+   "key": "limit",
+   "present": true,
+   "value": "\ufffd"
+  },
+  {
+   "raw": "6c696d69743d25433278",
+   "key": "limit",
+   "present": true,
+   "value": "\ufffdx"
+  },
+  {
+   "raw": "6c696d69743d78254332",
+   "key": "limit",
+   "present": true,
+   "value": "x\ufffd"
+  },
+  {
+   "raw": "6c696d69743d254532253830",
+   "key": "limit",
+   "present": true,
+   "value": "\ufffd"
+  },
+  {
+   "raw": "6c696d69743d25453278253830",
+   "key": "limit",
+   "present": true,
+   "value": "\ufffdx\ufffd"
+  },
+  {
+   "raw": "6c696d69743d25463025394625393825383078",
+   "key": "limit",
+   "present": true,
+   "value": "\ud83d\ude00x"
+  },
+  {
+   "raw": "6c696d69743d25463078253946253938253830",
+   "key": "limit",
+   "present": true,
+   "value": "\ufffdx\ufffd\ufffd\ufffd"
+  },
+  {
+   "raw": "6c696d2069743d33",
+   "key": "limit",
+   "present": false
+  },
+  {
+   "raw": "6c692b6d69743d33",
+   "key": "limit",
+   "present": false
+  },
+  {
+   "raw": "6c692532306d69743d33",
+   "key": "limit",
+   "present": false
+  },
+  {
+   "raw": "6c696d69743d33266c696d6974",
+   "key": "limit",
+   "present": true,
+   "value": ""
+  },
+  {
+   "raw": "6c696d6974266c696d69743d34",
+   "key": "limit",
+   "present": true,
+   "value": "4"
+  },
+  {
+   "raw": "3d35",
+   "key": "limit",
+   "present": false
+  },
+  {
+   "raw": "6c696d69743d2532357a7a",
+   "key": "limit",
+   "present": true,
+   "value": "%zz"
+  },
+  {
+   "raw": "6c696d69743d312b3225324233",
+   "key": "limit",
+   "present": true,
+   "value": "1 2+3"
+  },
+  {
+   "raw": "61253230623d31",
+   "key": "a b",
+   "present": true,
+   "value": "1"
+  },
+  {
+   "raw": "783d31",
+   "key": "y",
+   "present": false
+  },
+  {
+   "raw": "2536313d253632",
+   "key": "a",
+   "present": true,
+   "value": "b"
+  },
+  {
+   "raw": "6b2533443d31",
+   "key": "k=",
+   "present": true,
+   "value": "1"
+  },
+  {
+   "raw": "6b3d31",
+   "key": "k",
+   "present": true,
+   "value": "1"
+  },
+  {
+   "raw": "",
+   "key": "limit",
+   "present": false
+  }
+ ],
+ "int": [
+  {
+   "in": "\"0\"",
+   "ok": 0
+  },
+  {
+   "in": "\"2\"",
+   "ok": 2
+  },
+  {
+   "in": "\"-2\"",
+   "ok": -2
+  },
+  {
+   "in": "\"+2\"",
+   "ok": 2
+  },
+  {
+   "in": "\" 2 \"",
+   "ok": 2
+  },
+  {
+   "in": "\"\\t2\\n\"",
+   "ok": 2
+  },
+  {
+   "in": "\"1_0\"",
+   "ok": 10
+  },
+  {
+   "in": "\"1__0\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '1__0'"
+  },
+  {
+   "in": "\"_1\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '_1'"
+  },
+  {
+   "in": "\"1_\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '1_'"
+  },
+  {
+   "in": "\"+_1\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '+_1'"
+  },
+  {
+   "in": "\"-\\u0661\\u0662\"",
+   "ok": -12
+  },
+  {
+   "in": "\"\\u0663_\\u0664\"",
+   "ok": 34
+  },
+  {
+   "in": "\"\\uff12\"",
+   "ok": 2
+  },
+  {
+   "in": "\"0x10\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '0x10'"
+  },
+  {
+   "in": "\"1.5\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '1.5'"
+  },
+  {
+   "in": "\"1e3\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '1e3'"
+  },
+  {
+   "in": "\"\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: ''"
+  },
+  {
+   "in": "\"abc\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: 'abc'"
+  },
+  {
+   "in": "\" 2x \"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: ' 2x '"
+  },
+  {
+   "in": "\"\\u001c5\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '\\x1c5'"
+  },
+  {
+   "in": "\"\\u001f5\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '\\x1f5'"
+  },
+  {
+   "in": "\"\\u00852\"",
+   "ok": 2
+  },
+  {
+   "in": "\"\\u20032\"",
+   "ok": 2
+  },
+  {
+   "in": "\"\\ufeff2\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '\\ufeff2'"
+  },
+  {
+   "in": "\"9999999999999999999999999\"",
+   "ok": 9999999999999999999999999
+  },
+  {
+   "in": "\"-9999999999999999999999999\"",
+   "ok": -9999999999999999999999999
+  },
+  {
+   "in": "\"\\u00b2\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '\u00b2'"
+  },
+  {
+   "in": "\"\\u00bd\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '\u00bd'"
+  },
+  {
+   "in": "\"1,000\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '1,000'"
+  },
+  {
+   "in": "\"--5\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '--5'"
+  },
+  {
+   "in": "\"5-\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '5-'"
+  },
+  {
+   "in": "\"+-5\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '+-5'"
+  },
+  {
+   "in": "\"1 0\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '1 0'"
+  },
+  {
+   "in": "\"1\\t0\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '1\\t0'"
+  },
+  {
+   "in": "\"\\u0662e\\u0661\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '\u0662e\u0661'"
+  },
+  {
+   "in": "\"\\u0663.\\u0660\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '\u0663.\u0660'"
+  },
+  {
+   "in": "\"\\u0663\\u0663\\u0663\"",
+   "ok": 333
+  },
+  {
+   "in": "\"1\\u0662\"",
+   "ok": 12
+  },
+  {
+   "in": "\"\\u000b2\"",
+   "ok": 2
+  },
+  {
+   "in": "\"\\u000c2\"",
+   "ok": 2
+  },
+  {
+   "in": "\"\\r\\n2\"",
+   "ok": 2
+  },
+  {
+   "in": "\"2\\r\\n\"",
+   "ok": 2
+  },
+  {
+   "in": "\"\\u00002\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '\\x002'"
+  },
+  {
+   "in": "\"1\\u0000\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '1\\x00'"
+  },
+  {
+   "in": "\"\\u066b0\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '\u066b0'"
+  },
+  {
+   "in": "\" \\u0661\\u0662 \"",
+   "ok": 12
+  },
+  {
+   "in": "\"1_0_0\"",
+   "ok": 100
+  },
+  {
+   "in": "\"007\"",
+   "ok": 7
+  },
+  {
+   "in": "\"-0\"",
+   "ok": 0
+  },
+  {
+   "in": "\"+0\"",
+   "ok": 0
+  },
+  {
+   "in": "\" \\t \"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: ' \\t '"
+  },
+  {
+   "in": "\"\\u2003\\u2028\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '\\u2003\\u2028'"
+  },
+  {
+   "in": "\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "in": "\"9_\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '9_'"
+  },
+  {
+   "in": "\"\\u0661\\u0662_\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '\u0661\u0662_'"
+  },
+  {
+   "in": "\"1\\u0662\"",
+   "ok": 12
+  },
+  {
+   "in": "\"\\u0661\"",
+   "ok": 1
+  },
+  {
+   "in": "0",
+   "ok": 0
+  },
+  {
+   "in": "2",
+   "ok": 2
+  },
+  {
+   "in": "-2",
+   "ok": -2
+  },
+  {
+   "in": "2.0",
+   "ok": 2
+  },
+  {
+   "in": "2.5",
+   "ok": 2
+  },
+  {
+   "in": "1e19",
+   "ok": 10000000000000000000
+  },
+  {
+   "in": "1e308",
+   "ok": 100000000000000001097906362944045541740492309677311846336810682903157585404911491537163328978494688899061249669721172515611590283743140088328307009198146046031271664502933027185697489699588559043338384466165001178426897626212945177628091195786707458122783970171784415105291802893207873272974885715430223118336
+  },
+  {
+   "in": "-1e19",
+   "ok": -10000000000000000000
+  },
+  {
+   "in": "9007199254740993",
+   "ok": 9007199254740993
+  },
+  {
+   "in": "9007199254740992.0",
+   "ok": 9007199254740992
+  },
+  {
+   "in": "1e400",
+   "type": "OverflowError",
+   "msg": "cannot convert float infinity to integer"
+  },
+  {
+   "in": "99999999999999999999999",
+   "ok": 99999999999999999999999
+  },
+  {
+   "in": "-99999999999999999999999",
+   "ok": -99999999999999999999999
+  },
+  {
+   "in": "2.0e0",
+   "ok": 2
+  },
+  {
+   "in": "1.7976931348623157e308",
+   "ok": 179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368
+  },
+  {
+   "in": "5e-324",
+   "ok": 0
+  },
+  {
+   "in": "0.0",
+   "ok": 0
+  },
+  {
+   "in": "-0.0",
+   "ok": 0
+  },
+  {
+   "in": "true",
+   "ok": 1
+  },
+  {
+   "in": "false",
+   "ok": 0
+  },
+  {
+   "in": "null",
+   "type": "TypeError",
+   "msg": "int() argument must be a string, a bytes-like object or a real number, not 'NoneType'"
+  },
+  {
+   "in": "[1]",
+   "type": "TypeError",
+   "msg": "int() argument must be a string, a bytes-like object or a real number, not 'list'"
+  },
+  {
+   "in": "{}",
+   "type": "TypeError",
+   "msg": "int() argument must be a string, a bytes-like object or a real number, not 'dict'"
+  },
+  {
+   "in": "\"\\ud8005\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '\\ud8005'"
+  },
+  {
+   "in": "\"1\\ud800\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '1\\ud800'"
+  },
+  {
+   "in": "\"\\u00a0\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '\\xa0'"
+  },
+  {
+   "in": "\"2\\u00a0\"",
+   "ok": 2
+  },
+  {
+   "in": "\"\\u00a02\"",
+   "ok": 2
+  },
+  {
+   "in": "\"1\\u00a00\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '1\\xa00'"
+  },
+  {
+   "in": "\" \\u0661 \"",
+   "ok": 1
+  },
+  {
+   "in": "\"\\u06f1\\u06f2\"",
+   "ok": 12
+  },
+  {
+   "in": "\"\\u2460\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '\u2460'"
+  },
+  {
+   "in": "\"\\u0bea\"",
+   "ok": 4
+  },
+  {
+   "in": "\"-2.5\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '-2.5'"
+  },
+  {
+   "in": "\"-5e-324\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '-5e-324'"
+  },
+  {
+   "in": "\"1.9\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '1.9'"
+  },
+  {
+   "in": "\"-2.9\"",
+   "type": "ValueError",
+   "msg": "invalid literal for int() with base 10: '-2.9'"
+  },
+  {
+   "in": "-1e400",
+   "type": "OverflowError",
+   "msg": "cannot convert float infinity to integer"
+  },
+  {
+   "in": "1e309",
+   "type": "OverflowError",
+   "msg": "cannot convert float infinity to integer"
+  },
+  {
+   "in": "-1e309",
+   "type": "OverflowError",
+   "msg": "cannot convert float infinity to integer"
+  },
+  {
+   "in": "\"11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111\"",
+   "type": "ValueError",
+   "msg": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+  },
+  {
+   "in": "\"1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111\"",
+   "ok": 1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+  },
+  {
+   "in": "\"1_1_1_1\"",
+   "ok": 1111
+  },
+  {
+   "in": "\"-9223372036854775808\"",
+   "ok": -9223372036854775808
+  },
+  {
+   "in": "\"9223372036854775807\"",
+   "ok": 9223372036854775807
+  },
+  {
+   "in": "\"9223372036854775808\"",
+   "ok": 9223372036854775808
+  },
+  {
+   "in": "\"-9223372036854775809\"",
+   "ok": -9223372036854775809
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+  "ref": "refs/heads/main",
+  "before": "9049f1265b7d61be4a89044a2dc07f698e91a249",
+  "after": "0d1a26e67d8f5eaf1f6ba5c57fc3c7d91ac0fd1c",
+  "created": false,
+  "deleted": false,
+  "forced": false,
+  "base_ref": null,
+  "compare": "https://github.com/octocat/hello-world/compare/9049f1265b7d...0d1a26e67d8f",
+  "repository": {
+    "id": 186853002,
+    "name": "hello-world",
+    "full_name": "octocat/hello-world",
+    "private": false,
+    "fork": false,
+    "default_branch": "main",
+    "html_url": "https://github.com/octocat/hello-world",
+    "owner": {"login": "octocat", "id": 21031067, "type": "User"}
+  },
+  "pusher": {"name": "octocat", "email": "21031067+octocat@users.noreply.github.com", "login": "octocat"},
+  "sender": {"login": "octocat", "id": 21031067, "type": "User"},
+  "commits": [
+    {
+      "id": "a10867b14bb761a232cd80139fbd4c0d33264240",
+      "message": "Fix typos in the README",
+      "timestamp": "2026-12-08T01:20:35Z",
+      "added": ["docs/new.md"],
+      "modified": ["README.md"],
+      "removed": []
+    },
+    {
+      "id": "0d1a26e67d8f5eaf1f6ba5c57fc3c7d91ac0fd1c",
+      "message": "Say hello to everyone\n\nAnd explain why\n",
+      "timestamp": "2026-12-08T01:21:35Z",
+      "added": [],
+      "modified": ["README.md"],
+      "removed": []
+    }
+  ],
+  "head_commit": {
+    "id": "0d1a26e67d8f5eaf1f6ba5c57fc3c7d91ac0fd1c",
+    "message": "Say hello to everyone\n\nAnd explain why\n",
+    "timestamp": "2026-12-08T01:21:35Z"
+  }
+}

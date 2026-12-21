@@ -1,0 +1,736 @@
+[
+{
+"in": "",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": " ",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "  2  ",
+"ok": 2
+},
+{
+"in": "+2",
+"ok": 2
+},
+{
+"in": "-2",
+"type": "greater_than_equal",
+"msg": "Input should be greater than or equal to 1",
+"ctx": {
+"ge": 1
+}
+},
+{
+"in": "++2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "+-2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "-+2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "2-",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "007",
+"ok": 7
+},
+{
+"in": "1_0",
+"ok": 10
+},
+{
+"in": "1__0",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "_1",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1_",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1_000_000",
+"type": "less_than_equal",
+"msg": "Input should be less than or equal to 500",
+"ctx": {
+"le": 500
+}
+},
+{
+"in": "1.0",
+"ok": 1
+},
+{
+"in": "2.0",
+"ok": 2
+},
+{
+"in": "2.00",
+"ok": 2
+},
+{
+"in": "2.",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": ".2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "2.5",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1e3",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1E3",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "2e0",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "2.5e1",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "2.0e0",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1e400",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1_0.0",
+"ok": 10
+},
+{
+"in": "0x10",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "0b11",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "0o17",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "١",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "٢",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "٣",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "٠",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1\u00002",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "\u001c2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "\u000b2",
+"ok": 2
+},
+{
+"in": "\f2",
+"ok": 2
+},
+{
+"in": " 2",
+"ok": 2
+},
+{
+"in": " 2",
+"ok": 2
+},
+{
+"in": " 2",
+"ok": 2
+},
+{
+"in": "2",
+"ok": 2
+},
+{
+"in": "2 ",
+"ok": 2
+},
+{
+"in": "١٢",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1 0",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1\t0",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "٣_٤",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "+ 2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "+\t2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "- 0",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1e2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "500.000",
+"ok": 500
+},
+{
+"in": "500.5",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "499.9999",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1.0e2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "9007199254740993.0",
+"type": "less_than_equal",
+"msg": "Input should be less than or equal to 500",
+"ctx": {
+"le": 500
+}
+},
+{
+"in": "1e309",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "-1e-3",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1e-3",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "½",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "²",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1²",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "２",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1, 000",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1٬000",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1٫0",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "１_０",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "+1_0",
+"ok": 10
+},
+{
+"in": "-1_0",
+"type": "greater_than_equal",
+"msg": "Input should be greater than or equal to 1",
+"ctx": {
+"ge": 1
+}
+},
+{
+"in": "1_0_0",
+"ok": 100
+},
+{
+"in": "1_0e1_0",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1.0_0",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1_.0",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1._0",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1e_1",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1e1_",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "0.0",
+"type": "greater_than_equal",
+"msg": "Input should be greater than or equal to 1",
+"ctx": {
+"ge": 1
+}
+},
+{
+"in": "0.000",
+"type": "greater_than_equal",
+"msg": "Input should be greater than or equal to 1",
+"ctx": {
+"ge": 1
+}
+},
+{
+"in": "00.5",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1/2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "٣.٠",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "٣.٥",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "٢e١",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "0",
+"type": "greater_than_equal",
+"msg": "Input should be greater than or equal to 1",
+"ctx": {
+"ge": 1
+}
+},
+{
+"in": "500",
+"ok": 500
+},
+{
+"in": "501",
+"type": "less_than_equal",
+"msg": "Input should be less than or equal to 500",
+"ctx": {
+"le": 500
+}
+},
+{
+"in": "1e2x",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "e2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "2e",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "2.e0",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": ".e2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "-.5",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "2.0e-0",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1.7976931348623157e308",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1.7976931348623159e308",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "2E+2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "2e+2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "2E-2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1_000",
+"type": "less_than_equal",
+"msg": "Input should be less than or equal to 500",
+"ctx": {
+"le": 500
+}
+},
+{
+"in": "1000",
+"type": "less_than_equal",
+"msg": "Input should be less than or equal to 500",
+"ctx": {
+"le": 500
+}
+},
+{
+"in": "0000000000000000000000002",
+"ok": 2
+},
+{
+"in": "00000000000000000000000000000000000",
+"type": "greater_than_equal",
+"msg": "Input should be greater than or equal to 1",
+"ctx": {
+"ge": 1
+}
+},
+{
+"in": "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+"type": "less_than_equal",
+"msg": "Input should be less than or equal to 500",
+"ctx": {
+"le": 500
+}
+},
+{
+"in": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"type": "less_than_equal",
+"msg": "Input should be less than or equal to 500",
+"ctx": {
+"le": 500
+}
+},
+{
+"in": "-0000000000",
+"type": "greater_than_equal",
+"msg": "Input should be greater than or equal to 1",
+"ctx": {
+"ge": 1
+}
+},
+{
+"in": "+0000000000",
+"type": "greater_than_equal",
+"msg": "Input should be greater than or equal to 1",
+"ctx": {
+"ge": 1
+}
+},
+{
+"in": "﻿2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "​2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": " 2",
+"ok": 2
+},
+{
+"in": "\r\n2",
+"ok": 2
+},
+{
+"in": "2\r\n",
+"ok": 2
+},
+{
+"in": "\u001d2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "\u001e2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "\u001f2",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "٣٣٣",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1٢",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "２２",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "٣٣",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "+٢",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "2.0000000000000000000000001",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "499.9999999999999999999999",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "500.0000000000000000000001",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1e-400",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+},
+{
+"in": "1e400x",
+"type": "int_parsing",
+"msg": "Input should be a valid integer, unable to parse string as an integer",
+"ctx": null
+}
+]

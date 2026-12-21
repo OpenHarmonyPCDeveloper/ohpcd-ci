@@ -1,0 +1,10 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "packing $GITHUB_REF_NAME"

@@ -1,0 +1,53 @@
+{
+  "action": "synchronize",
+  "number": 7,
+  "pull_request": {
+    "url": "https://api.github.com/repos/octocat/hello-world/pulls/7",
+    "id": 300000007,
+    "html_url": "https://github.com/octocat/hello-world/pull/7",
+    "number": 7,
+    "state": "open",
+    "locked": false,
+    "title": "Add a greeting",
+    "user": {"login": "contributor", "id": 9, "type": "User"},
+    "body": "From a fork",
+    "created_at": "2026-12-07T10:00:00Z",
+    "updated_at": "2026-12-08T02:00:00Z",
+    "closed_at": null,
+    "merged_at": null,
+    "merged": false,
+    "head": {
+      "label": "contributor:patch-1",
+      "ref": "patch-1",
+      "sha": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+      "user": {"login": "contributor", "id": 9, "type": "User"},
+      "repo": {
+        "id": 400000001,
+        "name": "hello-world",
+        "full_name": "contributor/hello-world",
+        "fork": true
+      }
+    },
+    "base": {
+      "label": "octocat:main",
+      "ref": "main",
+      "sha": "9049f1265b7d61be4a89044a2dc07f698e91a249",
+      "user": {"login": "octocat", "id": 21031067, "type": "User"},
+      "repo": {
+        "id": 186853002,
+        "name": "hello-world",
+        "full_name": "octocat/hello-world"
+      }
+    }
+  },
+  "repository": {
+    "id": 186853002,
+    "name": "hello-world",
+    "full_name": "octocat/hello-world",
+    "private": false,
+    "fork": false,
+    "default_branch": "main",
+    "owner": {"login": "octocat", "id": 21031067, "type": "User"}
+  },
+  "sender": {"login": "contributor", "id": 9, "type": "User"}
+}

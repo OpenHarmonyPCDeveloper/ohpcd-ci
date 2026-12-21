@@ -1,0 +1,36 @@
+{
+  "object_kind": "note",
+  "event_type": "note",
+  "user": {"id": 7, "name": "李四", "username": "lisi", "email": "lisi@example.com"},
+  "project": {
+    "id": 301,
+    "name": "hello",
+    "path_with_namespace": "ohpcd-demo/hello",
+    "web_url": "https://atomgit.com/ohpcd-demo/hello"
+  },
+  "repository": {"name": "hello", "full_name": "ohpcd-demo/hello"},
+  "object_attributes": {
+    "id": 9001,
+    "note": "/rebuild",
+    "noteable_type": "MergeRequest",
+    "author_id": 7,
+    "created_at": "2026-12-03T11:00:00+08:00",
+    "system": false,
+    "noteable_id": 5027,
+    "iid": 27,
+    "target_iid": 27
+  },
+  "merge_request": {
+    "id": 5027,
+    "iid": 27,
+    "title": "feat: say hello",
+    "state": "opened",
+    "source_branch": "feat/hello",
+    "target_branch": "main",
+    "last_commit": {
+      "id": "c3d4e5f60718293a4b5c6d7e8f901234567890a",
+      "message": "feat: address review"
+    },
+    "url": "https://atomgit.com/ohpcd-demo/hello/merge_requests/27"
+  }
+}

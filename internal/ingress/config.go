@@ -74,8 +74,9 @@ type Config struct {
 	LocalWriters   map[string]bool // local 模式下「有写权限」的用户名
 
 	// 第二个托管平台来源：GitHub（Go 版自己的）。atomgit 模式下调 GitHub 的接口，
-	// 按提交取源码包时 git 地址的基址是 GitHubGitBaseURL。令牌为空时只能读公开仓库——GitHub 对不带令牌的
-	// 请求限流很紧（每个地址每小时几十次），所以这种情况下默认不启用这个来源（见 Sources）。
+	// 按提交取源码包时 git 地址的基址是 GitHubGitBaseURL。GitHubToken 是平台级的兜底令牌：处理某个仓库的请求时
+	// 接入层先用这个仓库自己的 GitHub 令牌（ADR-009，见 forge_token.go），仓库没有时才用它。不带任何令牌时只能读
+	// 公开仓库——GitHub 对不带令牌的请求限流很紧（每个地址每小时几十次），所以这种情况下默认不启用这个来源（见 Sources）。
 	// GitHub 企业版把接口地址指到自己的服务（可以带 /api/v3 这样的路径前缀）。
 	GitHubAPIBase    string
 	GitHubToken      string

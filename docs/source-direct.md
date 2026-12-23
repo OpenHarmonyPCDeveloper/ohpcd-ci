@@ -89,7 +89,7 @@
 | `OHPCD_WEBHOOK_FORGE_MODE` | `atomgit` | `local` 是本地目录模式，这时没有托管平台可问：`source-direct` 一律回答「不知道」，`source-ticket` 一律回 400 |
 | `OHPCD_WEBHOOK_SOURCES` | 见右 | 启用了哪些来源。`atomgit` 模式下缺省只有 `atomgit`；配置了 `OHPCD_WEBHOOK_GITHUB_TOKEN` 才有 `github`。`local` 模式下两者都启用。可以用这一项（逗号分隔，只能填 `atomgit`、`github`）显式指定 |
 | `OHPCD_WEBHOOK_REPO_PROVIDER` | `atomgit` | 请求体没给 `provider`、接入层账本里也没有这个仓库时，使用的缺省平台 |
-| `OHPCD_WEBHOOK_GITHUB_TOKEN` | 空 | 接入层向 GitHub 查仓库详情、换限时下载地址时用的平台令牌。这个令牌只在接入层进程内使用，不会交给控制面或工位。没有显式配置 `OHPCD_WEBHOOK_SOURCES` 时，它为空则 `github` 来源不启用 |
+| `OHPCD_WEBHOOK_GITHUB_TOKEN` | 空 | GitHub 的平台级令牌，只是**兜底**（ADR-009）：接入层向 GitHub 读工作流文件、查仓库详情、换限时下载地址时，先用这个仓库自己的访问令牌（接入仓库的人在门户里填写，接入层按仓库向控制面取，缓存 30 秒）；仓库没有自己的令牌、或者没取到时才用这一枚。令牌只在接入层进程内使用，不会交给控制面或工位。没有显式配置 `OHPCD_WEBHOOK_SOURCES` 时，它为空则 `github` 来源不启用 |
 | `OHPCD_WEBHOOK_GITHUB_API_BASE` | `https://api.github.com` | GitHub 的接口地址。只有它的主机是 `api.github.com` 并且不带路径前缀，同时 `OHPCD_WEBHOOK_GITHUB_GIT_BASE_URL` 的主机是 `github.com`，接入层才把 GitHub 当作公开的 github.com，GitHub 仓库才可能直连 |
 | `OHPCD_WEBHOOK_GITHUB_GIT_BASE_URL` | `https://github.com` | GitHub 的 git 地址基址，判断规则见上一行。改成别的地址就按 GitHub 企业版处理，不直连 |
 | `OHPCD_WEBHOOK_GIT_BASE_URL` | `https://atomgit.com` | AtomGit 公开仓库用 git 取源码时的地址基址，完整地址是「基址/所有者/仓库.git」。它决定工位要访问的主机名，必须在 4.4 的允许名单里 |
@@ -150,7 +150,7 @@ Content-Type: application/json
 
 1. 数据库已执行迁移 `028_source_direct.sql`。
 2. 控制面配置了 `OHPCD_CONTROL_INGRESS_URL`，并在服务令牌表里放好了回调接入层用的令牌（2.1）。
-3. 接入层配置了 `OHPCD_WEBHOOK_CONTROL_TOKEN`，值与上一条的那枚令牌相同；接入层运行在能访问托管平台的模式下（不是本地目录模式）；要用 GitHub 时配好 `OHPCD_WEBHOOK_GITHUB_TOKEN`（2.2）。
+3. 接入层配置了 `OHPCD_WEBHOOK_CONTROL_TOKEN`，值与上一条的那枚令牌相同；接入层运行在能访问托管平台的模式下（不是本地目录模式）；要用 GitHub 时启用 `github` 来源——配上 `OHPCD_WEBHOOK_GITHUB_TOKEN`，或者在 `OHPCD_WEBHOOK_SOURCES` 里显式写出 `github`（2.2）。私有仓库在门户里填写它自己的访问令牌，接入层换限时下载地址时用的就是它。
 4. 总开关 `OHPCD_CONTROL_SOURCE_DIRECT` 保持开。缺省就是开。
 5. 给目标工位组打开 `source_direct`（2.3）。
 6. 这些工位登记的协议版本是 `1.2` 或 `1.3`。

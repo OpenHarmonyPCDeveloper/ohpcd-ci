@@ -55,6 +55,24 @@ func NewGitHubForge(apiBase, token string, timeout time.Duration) *GitHubForge {
 	return f
 }
 
+// withToken：同一个 GitHub、换一枚令牌的适配器（接入层按仓库取令牌时用，见 forge_token.go）。接口地址、超时、源码包的
+// 地址与缓存与原来共用，只换令牌与跟着令牌走的三处：请求头里的令牌；git 取源码包用的认证头（没有令牌时留空，只取得
+// 到公开仓库）；「按提交取源码包前先确认仓库在」的查询指到新造的这一个上。「合并请求的头提交在哪个仓库」与
+// 「本账号的用户名」各自一份——它们与令牌对应的账号有关。调用方拿到的这一个不再改，可以并发用。
+func (f *GitHubForge) withToken(token string) *GitHubForge {
+	if token == f.token {
+		return f
+	}
+	inner := f.AtomGitForge.withToken(token)
+	inner.gitAuth = ""
+	if token != "" {
+		inner.gitAuth = basicAuthHeader("x-access-token", token)
+	}
+	g := &GitHubForge{AtomGitForge: inner}
+	inner.archiveLookup = g.RepoLookup
+	return g
+}
+
 // RepoLookup：仓库详情 → 默认分支与它当前的提交号。404（仓库不存在，或令牌无权看到它）→ (nil, nil)；
 // 空仓库解析不出提交号时 DefaultSHA 为空。
 func (f *GitHubForge) RepoLookup(ctx context.Context, repo string) (*RepoInfo, error) {

@@ -947,7 +947,11 @@ func configAtomForge(t *testing.T, rt *Runtime) *AtomGitForge {
 	if !ok {
 		t.Fatalf("AtomGit 模式的适配器不对: %T", rt.forge)
 	}
-	return wrapped.base
+	base, ok := wrapped.base.(*AtomGitForge)
+	if !ok {
+		t.Fatalf("AtomGit 模式内层的适配器不对: %T", wrapped.base)
+	}
+	return base
 }
 
 // atomArchiveServer：接入层走真的 AtomGit 适配器——平台是假平台（按顺序回放 replies），git 指到本机的临时仓库。

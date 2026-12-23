@@ -2,18 +2,16 @@ package ingress
 
 // 按仓库取平台访问令牌（ADR-009）。
 //
-// 接入层要拿平台（AtomGit）的访问令牌才能读一个仓库的工作流文件、取源码包、回写合并请求评论，以及回答控制面
-// 「这个仓库在平台上是公开还是私有」。每个接入的仓库有自己的令牌：接入仓库的人在门户里填写，控制面按仓库加密保存；接入层处理某个仓库的
-// 请求之前，按仓库向控制面取（GET /v1/forge-token，服务令牌）。配置里那一枚是兜底：仓库没有自己的令牌、
-// 或者向控制面没取到时用它。
+// 接入层要拿托管平台（AtomGit、GitHub）的访问令牌才能读一个仓库的工作流文件、取源码包、回写合并请求评论，以及回答控制面
+// 「这个仓库在平台上是公开还是私有」。每个接入的仓库在自己的平台上有自己的令牌：接入仓库的人在门户里填写，控制面按仓库加密
+// 保存；接入层处理某个仓库的请求之前，按平台与仓库名向控制面取（GET /v1/forge-token，服务令牌）。配置里那一枚是兜底：
+// 仓库没有自己的令牌、或者向控制面没取到时用它。
 //
 // perRepoForge 包在配置里那一个适配器外面，Forge 的每个方法都先按仓库名挑适配器再转过去；对账要用的三个
-// 查询（ForgeHeads）、公开 / 私有的查询（repoVisor）与「本账号在平台上是谁」（ownLoginer）也一样按仓库挑。
+// 查询（ForgeHeads）、公开 / 私有的查询（repoVisor）、「本账号在平台上是谁」（ownLoginer）与换限时下载地址
+// （archiveTicketor）也一样按仓库挑。AtomGit 与 GitHub 的适配器都包在这一层里，各自按自己的平台名向控制面取。
 // 取到的结果在进程里缓存一小段时间（forgeTokenCacheTTL）：替换、删除令牌与仓库停用最迟这么久对接入层生效。
 // 取到的令牌登记进日志脱敏表。
-//
-// GitHub 的适配器不经过这一层：按已定的设计 GitHub 仓库由工位直接登记到 GitHub，接入层里的 GitHub 来源是
-// 备用的，用的仍是配置里 GitHub 的令牌。
 
 import (
 	"context"
@@ -92,10 +90,11 @@ type forgeTokenEntry struct {
 	at    time.Time
 }
 
-// perRepoForge：见文件头的说明。newWith 用另一枚令牌造一个同平台的适配器。
+// perRepoForge：见文件头的说明。base 是配置里那一个适配器；provider 是它在控制面那边的平台名；newWith 用另一枚令牌
+// 造一个同平台的适配器。
 type perRepoForge struct {
 	// base：配置里那一个适配器（用配置里的平台级令牌）。仓库没有自己的令牌、或者没取到时用它。
-	base     *AtomGitForge
+	base     Forge
 	src      forgeTokenSource
 	provider string
 	newWith  func(token string) Forge
@@ -113,13 +112,12 @@ type perRepoForge struct {
 	warnedAt time.Time
 }
 
-// newPerRepoForge：给 atomgit 模式下配置里那一个适配器包上按仓库取令牌的一层。src 可以是 nil（测试里不接控制面）：
-// 那时就永远用 base。
-func newPerRepoForge(base *AtomGitForge, src forgeTokenSource, red *logx.Redactor, log *logx.Logger) *perRepoForge {
+// newPerRepoForge：给配置里那一个适配器（AtomGit 或 GitHub）包上按仓库取令牌的一层。provider 是这个平台在控制面那边的
+// 名字；newWith 用另一枚令牌造一个同平台的适配器。src 可以是 nil（测试里不接控制面）：那时就永远用 base。
+func newPerRepoForge(base Forge, provider string, newWith func(token string) Forge, src forgeTokenSource, red *logx.Redactor, log *logx.Logger) *perRepoForge {
 	return &perRepoForge{
-		base: base, src: src, provider: SourceAtomGit, red: red, log: log,
-		newWith: func(token string) Forge { return base.withToken(token) },
-		ttl:     ForgeTokenCacheTTL, limit: forgeTokenCacheLimit,
+		base: base, src: src, provider: provider, red: red, log: log, newWith: newWith,
+		ttl: ForgeTokenCacheTTL, limit: forgeTokenCacheLimit,
 		entries: map[string]forgeTokenEntry{},
 	}
 }
@@ -265,8 +263,9 @@ func (f *perRepoForge) Archive(ctx context.Context, repo, sha, ref string, pr in
 func (f *perRepoForge) Close() error { return f.base.Close() }
 
 // ── 可选能力 ──────────────────────────────────────────────────
-// 对账（ForgeHeads）、公开 / 私有（repoVisor）、本账号的用户名（ownLoginer）：同样按仓库挑适配器。挑出来的那一个
-// 没有这项能力（只可能是测试里的替身）时，按「没有」处理——与没有包这一层时类型断言失败同一个结果。
+// 对账（ForgeHeads）、公开 / 私有（repoVisor）、本账号的用户名（ownLoginer）、换限时下载地址（archiveTicketor）：同样按仓库
+// 挑适配器。挑出来的那一个没有这项能力（只可能是测试里的替身）时，查询类按「没有」处理——与没有包这一层时类型断言
+// 失败同一个结果；换限时下载地址按出错回答。
 
 func (f *perRepoForge) BranchHeads(ctx context.Context, repo string) ([]BranchHead, error) {
 	if heads, ok := f.pick(ctx, repo).(ForgeHeads); ok {
@@ -307,7 +306,19 @@ func (f *perRepoForge) OwnLoginFor(ctx context.Context, repo string) (string, er
 // OwnLogin：不带仓库的问法。调用方（engine.ownCommentIdentity）遇到这一层时会改用 OwnLoginFor；直接问到这里的
 // 按配置里那一枚令牌回答。
 func (f *perRepoForge) OwnLogin(ctx context.Context) (string, error) {
-	return f.base.OwnLogin(ctx)
+	if own, ok := f.base.(ownLoginer); ok {
+		return own.OwnLogin(ctx)
+	}
+	return "", &ForgeError{0, "这个平台的适配器说不出本账号是谁"}
+}
+
+// ArchiveTicket：换限时下载地址（只有 GitHub 的适配器有，见 source_direct.go）。同样按仓库挑适配器——请求带的是
+// 这个仓库自己的令牌。
+func (f *perRepoForge) ArchiveTicket(ctx context.Context, repo, sha string) (string, error) {
+	if tickets, ok := f.pick(ctx, repo).(archiveTicketor); ok {
+		return tickets.ArchiveTicket(ctx, repo, sha)
+	}
+	return "", &ForgeError{0, "这个平台的适配器不能换限时下载地址"}
 }
 
 // repoOwnLoginer：按仓库说得出「本账号在平台上是谁」的适配器（perRepoForge）。

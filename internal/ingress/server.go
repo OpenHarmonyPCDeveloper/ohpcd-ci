@@ -76,7 +76,7 @@ type Runtime struct {
 	red     *logx.Redactor
 	store   *Store
 	forge   Forge // 配置里那一个平台（atomgit 模式：AtomGit，外面按仓库取令牌包了一层，见 forge_token.go；local 模式：本地目录）
-	github  Forge // GitHub 的适配器（atomgit 模式且 GitHub 来源启用时才有；nil = 没有这个平台）
+	github  Forge // GitHub 的适配器（atomgit 模式且 GitHub 来源启用时才有；nil = 没有这个平台）。外面同样按仓库取令牌包了一层
 	control ControlAPI
 	keys    *keyCache
 	engine  *Engine
@@ -118,7 +118,7 @@ func NewRuntimeLoggingTo(cfg *Config, logs io.Writer) (*Runtime, error) {
 			atom.archiveCache = newArchiveCache(cfg.ArchiveCacheDir, int64(cfg.ArchiveCacheMaxMB)<<20, log)
 		}
 		// 处理某个仓库的请求时用这个仓库自己的访问令牌（ADR-009，见 forge_token.go）；配置里那一枚只是兜底
-		forge = newPerRepoForge(atom, control, red, log)
+		forge = newPerRepoForge(atom, SourceAtomGit, func(token string) Forge { return atom.withToken(token) }, control, red, log)
 	}
 	rt := &Runtime{
 		cfg: cfg, log: log, red: red, store: store, forge: forge, control: control,
@@ -134,8 +134,10 @@ func NewRuntimeLoggingTo(cfg *Config, logs io.Writer) (*Runtime, error) {
 			// 缓存目录与 AtomGit 的分开：缓存键只有仓库 + 提交号，不带平台
 			gh.archiveCache = newArchiveCache(cfg.ArchiveCacheDir+"-github", int64(cfg.ArchiveCacheMaxMB)<<20, log)
 		}
-		rt.github = gh
-		rt.engine.github = gh
+		// 与 AtomGit 相同：处理某个仓库的请求时用这个仓库自己的 GitHub 访问令牌（ADR-009）；配置里那一枚只是兜底
+		githubForge := newPerRepoForge(gh, SourceGitHub, func(token string) Forge { return gh.withToken(token) }, control, red, log)
+		rt.github = githubForge
+		rt.engine.github = githubForge
 	}
 	rt.handler = rt.buildHandler()
 	// 控制面不在本机、用的却是明文 http（配置里由 OHPCD_WEBHOOK_ALLOW_INSECURE_HTTP=1 放行了）：每次启动提醒一次——

@@ -37,10 +37,11 @@ func (s *fakeTokenSource) LookupForgeToken(_ context.Context, provider, repo str
 func tokenForge(t *testing.T, answer func(repo string) (*ForgeToken, error)) (*perRepoForge, *fakeTokenSource, *fakeForge, *bytes.Buffer, *logx.Redactor) {
 	t.Helper()
 	f := newFakeForge(t)
+	base := f.client(platformToken)
 	src := &fakeTokenSource{answer: answer}
 	var buf bytes.Buffer
 	red := logx.NewRedactor()
-	p := newPerRepoForge(f.client(platformToken), src, red, logx.New(&buf, logx.Info, red))
+	p := newPerRepoForge(base, SourceAtomGit, func(token string) Forge { return base.withToken(token) }, src, red, logx.New(&buf, logx.Info, red))
 	return p, src, f, &buf, red
 }
 
@@ -185,7 +186,8 @@ func TestPerRepoForgeQuietsDownWhenTheControlPlaneLacksTheRoute(t *testing.T) {
 func TestPerRepoForgeWithoutASourceUsesThePlatformToken(t *testing.T) {
 	f := newFakeForge(t)
 	red := logx.NewRedactor()
-	p := newPerRepoForge(f.client(platformToken), nil, red, nil)
+	base := f.client(platformToken)
+	p := newPerRepoForge(base, SourceAtomGit, func(token string) Forge { return base.withToken(token) }, nil, red, nil)
 	ctx := context.Background()
 	f.next = append(f.next, fileJSON("base64", b64("x")))
 	_, err := p.ReadFile(ctx, "alice/one", "a", "main")
@@ -292,7 +294,42 @@ func TestNewRuntimeWrapsTheAtomGitForgePerRepo(t *testing.T) {
 	if !ok || src != rt.control.(*ControlClient) {
 		t.Fatal("按仓库取令牌的来源应当是这个运行时的控制面客户端")
 	}
-	wantEqual(t, "内层适配器用的是配置里的令牌", p.base.token, rt.cfg.AtomgitToken)
+	wantEqual(t, "向控制面报的平台名", p.provider, SourceAtomGit)
+	inner, ok := p.base.(*AtomGitForge)
+	if !ok {
+		t.Fatalf("内层应当是 AtomGit 的适配器: %T", p.base)
+	}
+	wantEqual(t, "内层适配器用的是配置里的令牌", inner.token, rt.cfg.AtomgitToken)
+}
+
+// NewRuntime 在 atomgit 模式下 GitHub 来源启用时，给 GitHub 的适配器同样包上按仓库取令牌的一层：平台名是 github，
+// 来源是控制面客户端，内层是 GitHub 的适配器、用的是配置里的 GitHub 令牌。
+func TestNewRuntimeWrapsTheGitHubForgePerRepo(t *testing.T) {
+	rt, err := NewRuntime(makeConfig(t, t.TempDir(), map[string]string{
+		"OHPCD_WEBHOOK_FORGE_MODE": "atomgit", "OHPCD_WEBHOOK_GITHUB_TOKEN": githubTokenOK,
+	}))
+	wantNoError(t, "起接入层", err)
+	defer rt.Stop()
+	if rt.github == nil {
+		t.Fatal("配了 GitHub 令牌时 GitHub 来源应当启用")
+	}
+	p, ok := rt.github.(*perRepoForge)
+	if !ok {
+		t.Fatalf("GitHub 的适配器外面应当是按仓库取令牌的一层: %T", rt.github)
+	}
+	wantEqual(t, "向控制面报的平台名", p.provider, SourceGitHub)
+	src, ok := p.src.(*ControlClient)
+	if !ok || src != rt.control.(*ControlClient) {
+		t.Fatal("按仓库取令牌的来源应当是这个运行时的控制面客户端")
+	}
+	inner, ok := p.base.(*GitHubForge)
+	if !ok {
+		t.Fatalf("内层应当是 GitHub 的适配器: %T", p.base)
+	}
+	wantEqual(t, "内层适配器用的是配置里的 GitHub 令牌", inner.token, rt.cfg.GitHubToken)
+	if p.newWith("another-token-0004") == nil {
+		t.Fatal("换令牌的函数不应当交回空")
+	}
 }
 
 // ── 控制面客户端 ─────────────────────────────────────────────

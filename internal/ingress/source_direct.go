@@ -221,7 +221,7 @@ type repoVisor interface {
 	RepoVisibility(ctx context.Context, repo string) (string, error)
 }
 
-// archiveTicketor：能换出限时下载地址的适配器（只有 GitHubForge 有）。
+// archiveTicketor：能换出限时下载地址的适配器（只有 GitHub 的适配器有；按仓库取令牌的那一层转发它，所以两个都算）。
 type archiveTicketor interface {
 	ArchiveTicket(ctx context.Context, repo, sha string) (string, error)
 }
@@ -356,7 +356,8 @@ func visibilityOf(m map[string]any) string {
 }
 
 // ArchiveTicket：向 GitHub 要一个按提交号取归档的地址——GET /repos/{owner}/{repo}/tarball/{sha}，不跟随跳转，返回平台
-// 回的跳转地址（Location）。请求带平台令牌，跳转地址里带着只对这一次下载有效的凭据。提交不存在（或令牌无权看到
+// 回的跳转地址（Location）。请求带这个仓库自己的访问令牌（仓库没有时带配置里的平台级令牌，都没有时不带），跳转地址里带着
+// 只对这一次下载有效的凭据。提交不存在（或令牌无权看到
 // 这个仓库）→ notFoundError；平台回的不是跳转 → ForgeError；限流 / 5xx / 连不上同 request。
 func (f *GitHubForge) ArchiveTicket(ctx context.Context, repo, sha string) (string, error) {
 	owner, name, err := repoParts(repo)

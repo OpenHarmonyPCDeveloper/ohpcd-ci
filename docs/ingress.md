@@ -62,6 +62,7 @@ PR 的写权限按 **PR 作者**查（`collaborators/{username}/permission`）�
 | `WORKFLOW_DIR` | `.github/workflows` | |
 | `FORGE_MODE` | `atomgit` | `atomgit` 调平台 API；`local` 仓库是本地目录（测试用） |
 | `ATOMGIT_API_BASE` / `ATOMGIT_TOKEN` | `https://api.atomgit.com/api/v5` / 空 | 平台级令牌只是**兜底**（12-15 起，ADR-009）：处理某个仓库的请求时，接入层先向控制面取这个仓库自己的访问令牌（`GET /v1/forge-token`，缓存 30 秒；由接入仓库的人在门户里填写）；仓库没有自己的令牌、或者没取到时才用这一枚。生产上可以不配 |
+| `GITHUB_TOKEN` | 空 | GitHub 的平台级令牌，同样只是**兜底**（12-23 起，ADR-009 的补记）：处理 GitHub 仓库的请求时，接入层同样先取这个仓库自己的访问令牌，规矩与上一行相同。没有显式配置 `SOURCES` 时，配了它才有 `github` 来源；要用 GitHub 而不配它，在 `SOURCES` 里显式写出 `github` |
 | `LOCAL_ROOT` / `LOCAL_WRITERS` | — / 空 | local 模式的仓库根目录 / 有写权限的用户名 |
 | `LOOPS_ENABLED` | `true` | 后台循环（投递处理 / 结果回写）；测试里关掉手动驱动 |
 | `POLL_INTERVAL_SECONDS` | `2.0` | |

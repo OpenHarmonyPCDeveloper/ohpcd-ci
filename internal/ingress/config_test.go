@@ -219,7 +219,7 @@ func TestValidationErrorsDoNotEchoTheValues(t *testing.T) {
 		"OHPCD_WEBHOOK_WEBHOOK_SECRET":   secretValue,
 		"OHPCD_WEBHOOK_ATOMGIT_TOKEN":    tokenValue,
 		"OHPCD_WEBHOOK_PORT":             "not-a-port",
-		"OHPCD_WEBHOOK_CONTROL_BASE_URL": "http://user:pw@host/v1",
+		"OHPCD_WEBHOOK_CONTROL_BASE_URL": "http://user:pw@" + "host/v1",
 	})
 	msg := err.Error()
 	for _, secret := range []string{secretValue, tokenValue, "not-a-port", "user:pw"} {

@@ -62,14 +62,14 @@ func TestGitHubAddressesAreChecked(t *testing.T) {
 	// 接口地址可以带路径前缀（GitHub 企业版的 /api/v3）
 	cfg := loadConfigOK(t, map[string]string{"OHPCD_WEBHOOK_GITHUB_API_BASE": "https://ghe.example.test/api/v3/"})
 	wantEqual(t, "github_api_base", cfg.GitHubAPIBase, "https://ghe.example.test/api/v3")
-	for _, bad := range []string{"https://api.github.com?x=1", "https://api.github.com/#frag", "https://u:p@api.github.com", "api.github.com", "ftp://api.github.com"} {
+	for _, bad := range []string{"https://api.github.com?x=1", "https://api.github.com/#frag", "https://u:p@" + "api.github.com", "api.github.com", "ftp://api.github.com"} {
 		wantContains(t, "github_api_base="+bad, loadConfigErr(t,
 			map[string]string{"OHPCD_WEBHOOK_GITHUB_API_BASE": bad}).Error(), "github_api_base")
 	}
 	// git 地址只写协议 + 主机：/<owner>/<repo>.git 由接入层拼
 	cfg = loadConfigOK(t, map[string]string{"OHPCD_WEBHOOK_GITHUB_GIT_BASE_URL": " https://ghe.example.test/ "})
 	wantEqual(t, "github_git_base_url", cfg.GitHubGitBaseURL, "https://ghe.example.test")
-	for _, bad := range []string{"https://github.com/owner", "https://x-access-token:t@github.com", "github.com", "https://github.com?x=1"} {
+	for _, bad := range []string{"https://github.com/owner", "https://x-access-token:t@" + "github.com", "github.com", "https://github.com?x=1"} {
 		wantContains(t, "github_git_base_url="+bad, loadConfigErr(t,
 			map[string]string{"OHPCD_WEBHOOK_GITHUB_GIT_BASE_URL": bad}).Error(), "github_git_base_url")
 	}

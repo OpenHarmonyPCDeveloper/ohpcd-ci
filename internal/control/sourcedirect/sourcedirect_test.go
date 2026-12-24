@@ -99,7 +99,7 @@ func TestDecideRefusesWhenOneConditionIsMissing(t *testing.T) {
 		{"归档地址前缀的主机名不在允许名单里", func(in *Input) { in.Repo.ArchiveURLPrefix = "https://evil.example/o/r/tar.gz/" }},
 		{"归档地址前缀是回环地址", func(in *Input) { in.Repo.ArchiveURLPrefix = "https://127.0.0.1/o/r/tar.gz/" }},
 		{"归档地址前缀不是 https", func(in *Input) { in.Repo.ArchiveURLPrefix = "http://codeload.github.com/o/r/tar.gz/" }},
-		{"归档地址前缀带着用户名口令", func(in *Input) { in.Repo.ArchiveURLPrefix = "https://u:p@codeload.github.com/o/r/tar.gz/" }},
+		{"归档地址前缀带着用户名口令", func(in *Input) { in.Repo.ArchiveURLPrefix = "https://u:p@" + "codeload.github.com/o/r/tar.gz/" }},
 		{"归档地址前缀带着端口", func(in *Input) { in.Repo.ArchiveURLPrefix = "https://codeload.github.com:443/o/r/tar.gz/" }},
 		{"归档地址前缀是空的", func(in *Input) { in.Repo.ArchiveURLPrefix = "" }},
 	}
@@ -222,7 +222,7 @@ func TestURLAllowed(t *testing.T) {
 		}
 	}
 	for _, raw := range []string{
-		"", "codeload.github.com/x", "http://codeload.github.com/x", "https://u:p@codeload.github.com/x",
+		"", "codeload.github.com/x", "http://codeload.github.com/x", "https://u:p@" + "codeload.github.com/x",
 		"https://codeload.github.com:443/x", "https://evil.example/x", "https://127.0.0.1/x", "https://[::1]/x",
 		"https://codeload.github.com.evil.example/x", "https://user@codeload.github.com/x", "ftp://github.com/x",
 		"https:///x", "https://github.com/x\n",

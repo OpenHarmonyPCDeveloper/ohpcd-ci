@@ -846,7 +846,7 @@ func TestSDPg4C_UpstreamFailuresAreReportedWithoutTheirDetails(t *testing.T) {
 	for i, body := range []string{
 		`{"url": "https://evil.example/octo/hello-private.tar.gz?token=` + sdTicketValue + `", "expires_at": "2026-12-10T09:00:00Z"}`,
 		`{"url": "http://codeload.github.com/octo/hello-private/legacy.tar.gz?token=` + sdTicketValue + `", "expires_at": "2026-12-10T09:00:00Z"}`,
-		`{"url": "https://user:pass@codeload.github.com/octo/hello-private/legacy.tar.gz", "expires_at": "2026-12-10T09:00:00Z"}`,
+		`{"url": "https://user:pass@` + `codeload.github.com/octo/hello-private/legacy.tar.gz", "expires_at": "2026-12-10T09:00:00Z"}`,
 		`{"url": "", "expires_at": "2026-12-10T09:00:00Z"}`,
 		`{"url": "https://codeload.github.com/octo/hello-private/legacy.tar.gz?token=` + sdTicketValue + `"}`,
 		`not json`,

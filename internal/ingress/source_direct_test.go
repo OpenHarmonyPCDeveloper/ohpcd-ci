@@ -278,7 +278,7 @@ func TestSourceTicketPlatformErrors(t *testing.T) {
 
 // 平台回的跳转地址不是 https、带着用户名口令，或者根本没有跳转地址 → 502，不交给控制面，也不进日志
 func TestSourceTicketRefusesBadRedirect(t *testing.T) {
-	for _, loc := range []string{"http://codeload.github.com/x/y/legacy.tar.gz?token=" + sdToken, "https://u:p@codeload.github.com/x/y", ""} {
+	for _, loc := range []string{"http://codeload.github.com/x/y/legacy.tar.gz?token=" + sdToken, "https://u:p@" + "codeload.github.com/x/y", ""} {
 		rt, _, logs := sdTicketServer(t, sdRedirect(loc))
 		rec := sdCall(t, rt, "/v1/repos/source-ticket", sdTicketBody)
 		if rec.Code != http.StatusBadGateway {

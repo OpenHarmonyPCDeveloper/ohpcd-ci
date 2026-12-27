@@ -1,3 +1,5 @@
+github.com/OpenHarmonyPCDeveloper/ohpcd-kernel v0.1.0 h1:WVrPpSSA8xHTbmoflkzMETfljyx+X2O+a7U88D7oFm4=
+github.com/OpenHarmonyPCDeveloper/ohpcd-kernel v0.1.0/go.mod h1:i5LpIVk3/rhrLEMqU7LNFg56HE4PmzLoU/g2f1bRiQ4=
 github.com/OpenHarmonyPCDeveloper/ohpcd-runner v0.0.4 h1:F3pLwKD7MzLdJwlCGFEu+6gVp1VxdldZMVYbPOEFNV0=
 github.com/OpenHarmonyPCDeveloper/ohpcd-runner v0.0.4/go.mod h1:dW9wmQX8XzxdnyE+YNESo+TGl3hB8SRLD5PyJFWOtUY=
 github.com/bmatcuk/doublestar/v4 v4.6.1 h1:FH9SifrbvJhnlQpztAx++wlkk70QBf0iBWDwNy7PA4I=

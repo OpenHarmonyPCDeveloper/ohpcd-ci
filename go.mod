@@ -3,7 +3,7 @@ module github.com/OpenHarmonyPCDeveloper/ohpcd-ci
 go 1.27
 
 require (
-	github.com/OpenHarmonyPCDeveloper/ohpcd-kernel v0.0.0
+	github.com/OpenHarmonyPCDeveloper/ohpcd-kernel v0.1.0
 	github.com/OpenHarmonyPCDeveloper/ohpcd-runner v0.0.4
 	github.com/jackc/pgx/v5 v5.13.0
 	gopkg.in/yaml.v3 v3.0.1

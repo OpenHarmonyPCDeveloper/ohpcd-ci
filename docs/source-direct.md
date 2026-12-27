@@ -58,7 +58,7 @@
 - 问不到时（接入层连不上、托管平台限流或故障），表里的旧答案原样保留，过 5 分钟再问；连续失败的，等待时间逐次翻倍，最长 24 小时。一轮里连着有 3 个仓库没问到时，这一轮不再往下问，其余的留到下一轮。
 - 刷新循环只在控制面的 `OHPCD_CONTROL_LOOPS_ENABLED` 为开、并且接入层已配置（见 2.1）时才启动。否则仓库登记表上的这几列一直是空的，认领应答不会带 `source`。
 
-出处：`ohpcd-kernel/control/migrations/033_baseline.sql`、`internal/control/sourcedirect/sourcedirect.go`、`internal/ciapi/handlers_source_direct.go`、`ohpcd-kernel/control/repos/source_direct.go`、`ohpcd-kernel/control/app/app.go`、`ohpcd-kernel/control/config.go`、`internal/control/runs/value.go`、`ohpcd-kernel/control/domain/protocol.go`；测试 `internal/ciapi/source_direct_pgtest_test.go`（`TestSDPg1`、`TestSDPg3`、`TestSDPg3B`）。
+出处：`ohpcd-kernel/control/migrations/0033_baseline.sql`、`internal/control/sourcedirect/sourcedirect.go`、`internal/ciapi/handlers_source_direct.go`、`ohpcd-kernel/control/repos/source_direct.go`、`ohpcd-kernel/control/app/app.go`、`ohpcd-kernel/control/config.go`、`internal/control/runs/value.go`、`ohpcd-kernel/control/domain/protocol.go`；测试 `internal/ciapi/source_direct_pgtest_test.go`（`TestSDPg1`、`TestSDPg3`、`TestSDPg3B`）。
 
 ## 2. 配置项
 
@@ -155,7 +155,7 @@ Content-Type: application/json
 5. 给目标工位组打开 `source_direct`（2.3）。
 6. 这些工位登记的协议版本是 `1.2` 或 `1.3`。
 
-出处：`ohpcd-kernel/control/config.go`、`ohpcd/entry/control.go`、`internal/ingress/config.go`、`ohpcd-kernel/control/worker_groups/service.go`、`ohpcd-kernel/control/api/handlers_worker_groups.go`、`ohpcd-kernel/control/api/routes.go`、`ohpcd-kernel/control/api/schemas.go`、`ohpcd-kernel/control/api/auth.go`、`ohpcd-kernel/control/audit/events.go`、`ohpcd-kernel/control/migrations/033_baseline.sql`；测试 `internal/control/cifeature/config_test.go`、`ohpcd-kernel/control/worker_groups/source_direct_test.go`、`internal/ciapi/source_direct_pgtest_test.go`（`TestSDPg2`）。
+出处：`ohpcd-kernel/control/config.go`、`ohpcd/entry/control.go`、`internal/ingress/config.go`、`ohpcd-kernel/control/worker_groups/service.go`、`ohpcd-kernel/control/api/handlers_worker_groups.go`、`ohpcd-kernel/control/api/routes.go`、`ohpcd-kernel/control/api/schemas.go`、`ohpcd-kernel/control/api/auth.go`、`ohpcd-kernel/control/audit/events.go`、`ohpcd-kernel/control/migrations/0033_baseline.sql`；测试 `internal/control/cifeature/config_test.go`、`ohpcd-kernel/control/worker_groups/source_direct_test.go`、`internal/ciapi/source_direct_pgtest_test.go`（`TestSDPg2`）。
 
 ## 3. 接入层的两个管理接口
 

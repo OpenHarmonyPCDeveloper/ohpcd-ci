@@ -52,7 +52,7 @@ PR 的写权限按 **PR 作者**查（`collaborators/{username}/permission`）�
 | `X-GitHub-Event` | 载荷 | → 控制面事件 |
 |---|---|---|
 | `push` | `ref`、`after` | `push`（`after` 全为 0 是删分支或删标签，忽略）。推送载荷里各提交不带文件表，所以不给变更文件，控制面对 `paths` 过滤放行 |
-| `pull_request` | 顶层的 `pull_request`；`action` 原样交上去（`opened`、`synchronize`、`reopened`、`closed`、`edited` 等），哪些动作触发由控制面按 `on.pull_request.types` 判断 | `pull_request` / `<action>`。头提交取 `pull_request.head.sha`；头提交在别的仓库（fork）时记为 fork |
+| `pull_request` | 顶层的 `pull_request`；`action` 转成小写、去掉首尾空白后交上去（`opened`、`synchronize`、`reopened`、`closed`、`edited` 等），哪些动作触发由控制面按 `on.pull_request.types` 判断 | `pull_request` / `<action>`。头提交取 `pull_request.head.sha`；头提交在别的仓库（fork）时记为 fork |
 | `issue_comment` | 只认合并请求上的评论（载荷里 `issue.pull_request` 在），正文是 `/rebuild` | 以该 PR 最近一次事件为蓝本重投（只认有写权限的人）。不是合并请求的评论、没有命令的评论、机器人评论都忽略 |
 | 其它 | — | 忽略，原因记在账本里 |
 

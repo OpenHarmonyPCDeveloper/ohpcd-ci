@@ -22,6 +22,7 @@
         OHPCD_VERIFY_SECRETS_ENV    放登录令牌密钥（JWT_SECRET）的环境文件
         OHPCD_VERIFY_CONTROL_ENV    控制面的环境文件（管理员名单取自这里）
         OHPCD_VERIFY_ENGINE_UNIT    接入层的系统单元名（取最近的日志用）
+    账本库的文件不存在时，脚本同样在动任何文件、连接任何服务之前停下（打印一行 SCHEDULE_TZ_VERIFY_ABORT，退出码 2）。
     登录令牌在进程内签发，不打印；最后一行是 SCHEDULE_TZ_VERIFY_SUMMARY。
 """
 import base64
@@ -75,8 +76,12 @@ except ValueError:
     ok = False
 if not ok:
     stop("OHPCD_VERIFY_CONTROL_URL 必须是回环地址或 https 地址")
+# 账本库的文件不存在时同样在动任何文件、连接任何服务之前停下（只做一次 stat，不打开它）。
+if not os.path.isfile(DB_PATH):
+    stop("OHPCD_VERIFY_ENGINE_DB 指向的文件不存在")
 CONTROL = CONTROL_URL.rstrip("/")
-DB = "file:" + DB_PATH + "?mode=ro"
+# 路径里的 ?、#、% 在连接串里有特殊含义：拼进 URI 之前做百分号编码（斜杠保留不编码）。
+DB = "file:" + urllib.parse.quote(DB_PATH) + "?mode=ro"
 WF = ".github/workflows/zz-schedule-tz-smoke.yml"
 ZONE = "Asia/Shanghai"
 BAD_ZONE = "Mars/Olympus"

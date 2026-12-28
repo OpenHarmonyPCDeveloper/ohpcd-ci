@@ -20,6 +20,7 @@
     OHPCD_VERIFY_SECRETS_ENV    放登录令牌密钥（JWT_SECRET）的环境文件
     OHPCD_VERIFY_CONTROL_ENV    控制面的环境文件（管理员名单取自这里）
     OHPCD_VERIFY_ENGINE_UNIT    接入层的系统单元名（取最近的日志用）
+账本库的文件不存在时，脚本同样在动任何文件、连接任何服务之前停下（打印一行 SCHEDULE_VERIFY_ABORT，退出码 2）。
 登录令牌在进程内签发，不打印；最后一行是 SCHEDULE_VERIFY_SUMMARY。
 """
 import base64
@@ -73,8 +74,12 @@ except ValueError:
     ok = False
 if not ok:
     stop("OHPCD_VERIFY_CONTROL_URL 必须是回环地址或 https 地址")
+# 账本库的文件不存在时同样在动任何文件、连接任何服务之前停下（只做一次 stat，不打开它）。
+if not os.path.isfile(DB_PATH):
+    stop("OHPCD_VERIFY_ENGINE_DB 指向的文件不存在")
 CONTROL = CONTROL_URL.rstrip("/")
-DB = "file:" + DB_PATH + "?mode=ro"
+# 路径里的 ?、#、% 在连接串里有特殊含义：拼进 URI 之前做百分号编码（斜杠保留不编码）。
+DB = "file:" + urllib.parse.quote(DB_PATH) + "?mode=ro"
 WF = ".github/workflows/zz-schedule-smoke.yml"
 CRON = "*/5 * * * *"
 WAIT = int(os.environ.get("WAIT", "660"))
@@ -165,6 +170,21 @@ def rows(sql, args=()):
         return [dict(r) for r in con.execute(sql, args).fetchall()]
     finally:
         con.close()
+
+
+def own_schedule_rows():
+    """这个仓库里由本脚本放的临时工作流（WF）定时触发的投递：只留 payload 里 workflow 等于 WF 的，解析不了的跳过。
+    同一个测试仓里还会有别的脚本放的定时工作流（在任意分钟到点），数触发间隔、看删掉之后还触不触发时只能看这些行。"""
+    out = []
+    for row in rows("select delivery_id, payload from deliveries where source = 'schedule' and repo = ? order by delivery_id",
+                    (REPO,)):
+        try:
+            payload = json.loads(row["payload"] or "{}")
+        except ValueError:
+            continue
+        if isinstance(payload, dict) and payload.get("workflow") == WF:
+            out.append(row)
+    return out
 
 
 def remove_workflow():
@@ -307,11 +327,10 @@ def minute(stamp_):
     return int(datetime.strptime(stamp_, "%Y%m%d%H%M").replace(tzinfo=timezone.utc).timestamp()) // 60
 
 
-stamps = sorted(d["delivery_id"].rsplit("-", 1)[-1] for d in rows(
-    "select delivery_id from deliveries where source = 'schedule' and repo = ? order by delivery_id", (REPO,)))
+stamps = sorted(d["delivery_id"].rsplit("-", 1)[-1] for d in own_schedule_rows())
 gaps = sorted({minute(b) - minute(a) for a, b in zip(stamps, stamps[1:])})
-info("这个仓库定时触发过的时刻（UTC）", stamps)
-expect("各次触发之间至少隔 5 分钟", all(g >= 5 for g in gaps), gaps)
+info("这个工作流定时触发过的时刻（UTC）", stamps)
+expect("这个工作流各次触发之间至少隔 5 分钟", all(g >= 5 for g in gaps), gaps)
 
 # ── 5. 可选：删掉临时工作流之后不再触发 ─────────────────────────────────────
 if CHECK_REMOVAL:
@@ -320,9 +339,8 @@ if CHECK_REMOVAL:
     # 往后等过一个到点的分钟（最密 5 分钟一次）和一轮扫描，再查。
     cutoff_min = int((time.time() + 300) // 60) + 1
     time.sleep(max(0, (cutoff_min + 5) * 60 + 100 - time.time()))
-    later = [d["delivery_id"] for d in rows(
-        "select delivery_id from deliveries where source = 'schedule' and repo = ?", (REPO,))
-        if minute(d["delivery_id"].rsplit("-", 1)[-1]) >= cutoff_min]
-    info("删掉临时工作流之后的定时触发投递（按到点的时刻算）", later)
-    expect("删掉临时工作流之后不再定时触发", not later, later)
+    later = [d["delivery_id"] for d in own_schedule_rows()
+             if minute(d["delivery_id"].rsplit("-", 1)[-1]) >= cutoff_min]
+    info("删掉临时工作流之后这个工作流的定时触发投递（按到点的时刻算）", later)
+    expect("删掉临时工作流之后这个工作流不再定时触发", not later, later)
 finish()

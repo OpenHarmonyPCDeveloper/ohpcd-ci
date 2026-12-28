@@ -7,7 +7,7 @@
      效果相同），随后关掉对原库的连接；所有查询都在副本上做；结束时——出错也一样——删掉副本。
   2. 清点：按平台（provider 列）与事件类型（event_header 列）统计条数；按投递编号的类别（schedule- 开头、recon- 开头、
      sha1- 开头、其它）统计条数。
-  3. 合并请求的投递：按仓库和合并请求编号分组，组内按时间列出每一条的动作、头提交号、标题、顶层有哪些键、
+  3. 合并请求的投递：按仓库和合并请求编号分组，组内按时间列出每一条的动作、头提交号、标题变没变、顶层有哪些键、
      object_attributes 里有哪些键（GitHub 的投递列 pull_request 里的键）；都只列键名。再汇总：update 且头提交号与同组
      上一条相同的记录有几条，其中标题变了的、没变的各几条，只在这些记录里出现、头提交号变了的记录里没有出现的键有哪些。
   4. updated_at（AtomGit 在 object_attributes 里，GitHub 在 pull_request 里）：在的有几条、不在的有几条，格式只做粗略
@@ -36,7 +36,7 @@
 只读的保证：原库以 mode=ro 打开，只做一次 backup，之后只查副本；不发任何会改动平台或账本的请求；不往脚本所在的目录、
 也不往放这个脚本的仓库里写任何东西；副本结束时删掉。
 不输出：任何一条投递载荷的原文、投递编号、令牌。仓库名一律换成「仓库 A」「仓库 B」这样的代号，--expect-repo 只用来标记
-「是不是期望的仓库」。标题照实输出。载荷解析不了的只记条数。
+「是不是期望的仓库」。不输出标题文字，只输出标题变没变。载荷解析不了的只记条数。
 最后一行是 LEDGER_PAYLOADS_SUMMARY。
 """
 import argparse
@@ -448,9 +448,13 @@ def report(d, args):
             listed += 1
             obj_label = "pull_request键" if m["github"] else "object_attributes键"
             okeys = f"O{m['okeys']}" if m["okeys"] else "（无）"
-            title = json.dumps(m["title"], ensure_ascii=False)
+            # 标题是用户内容，文字不输出；只写和组内前一条相比变没变（比较在内存里做），首条没有可比的
+            if n == 1:
+                title = "标题—（首条）"
+            else:
+                title = "标题变了" if m["title"] != rows_[n - 2]["title"] else "标题没变"
             out(f"  {n}) {ctrl(m['created'])} | action={ctrl(m['raw_action'])} | 头提交={ctrl(m['head']) or '（无）'}"
-                f" | 标题={ctrl(title)} | 顶层键=K{m['tkeys']} | {obj_label}={okeys}")
+                f" | {title} | 顶层键=K{m['tkeys']} | {obj_label}={okeys}")
         out(f"  本组：update 且头提交号与上一条相同 {same} 条")
     if len(mr) - listed > 0:
         out(f"（另有 {len(mr) - listed} 条合并请求投递未列出，--limit 可以调大）")

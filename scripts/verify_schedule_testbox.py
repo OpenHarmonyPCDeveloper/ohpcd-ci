@@ -172,12 +172,18 @@ def rows(sql, args=()):
         con.close()
 
 
-def own_schedule_rows():
+def own_schedule_rows(since=None):
     """这个仓库里由本脚本放的临时工作流（WF）定时触发的投递：只留 payload 里 workflow 等于 WF 的，解析不了的跳过。
-    同一个测试仓里还会有别的脚本放的定时工作流（在任意分钟到点），数触发间隔、看删掉之后还触不触发时只能看这些行。"""
+    since 给了的话只取 created_at 不早于它的投递（脚本开始以后才出现的）：等这次的定时触发投递时用，取到的第一条就是这次触发的。
+    同一个测试仓里还会有别的脚本放的定时工作流（在任意分钟到点），所以等这次的投递、数触发间隔、看删掉之后还触不触发都只看这些行。"""
+    sql = ("select delivery_id, repo, event_name, source, event_header, head_sha, state, reason, attempts, payload,"
+           " created_at from deliveries where source = 'schedule' and repo = ?")
+    args = [REPO]
+    if since is not None:
+        sql += " and created_at >= ?"
+        args.append(since)
     out = []
-    for row in rows("select delivery_id, payload from deliveries where source = 'schedule' and repo = ? order by delivery_id",
-                    (REPO,)):
+    for row in rows(sql + " order by delivery_id", args):
         try:
             payload = json.loads(row["payload"] or "{}")
         except ValueError:
@@ -237,9 +243,7 @@ else:
 deadline = time.time() + WAIT
 delivered = []
 while True:
-    delivered = rows("select delivery_id, repo, event_name, source, event_header, head_sha, state, reason, attempts, payload,"
-                     " created_at from deliveries where source = 'schedule' and created_at >= ? order by delivery_id",
-                     (started,))
+    delivered = own_schedule_rows(started)
     if delivered or time.time() > deadline:
         break
     time.sleep(5)

@@ -43,7 +43,7 @@ OHPCD 服务端的持续集成功能包与接入层，建立在内核 `ohpcd-ker
 
 依赖检查的测试要读内核仓库的 `docs/kernel-code-interface.md`，默认到同级的 `ohpcd-kernel` 目录里找，也可以用环境变量 `OHPCD_KERNEL_INTERFACE_DOC` 指出它的位置。改了迁移文件之后重新生成清单：`go test ./internal/cimigrations -run TestMigrationsMatchManifest -update`。
 
-`scripts/` 下的两个脚本不在本机构建和测试的范围里，它们在测试机上运行，用 `python3 -I` 启动，核对定时触发的真实链路：`verify_schedule_testbox.py` 核对一次定时触发的投递、运行和作业日志；`verify_schedule_timezone_testbox.py` 核对到点时刻是不是按工作流里写的时区判断。两个脚本都只放一个临时的工作流文件，跑完删掉；用法写在各自文件的开头。
+`scripts/` 下的两个脚本不在本机构建和测试的范围里，它们在测试机上运行，用 `python3 -I` 启动，核对定时触发的真实链路：`verify_schedule_testbox.py` 核对一次定时触发的投递、运行和作业日志；`verify_schedule_timezone_testbox.py` 核对到点时刻是不是按工作流里写的时区判断。两个脚本都只放一个临时的工作流文件，跑完删掉；用法写在各自文件的开头。机器专用的取值（控制面地址、账本库与测试仓的位置、工位的主机名等）由带 `OHPCD_VERIFY_` 前缀的环境变量给出，不随仓库发布。
 
 ## 许可证
 

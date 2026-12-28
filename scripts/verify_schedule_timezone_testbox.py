@@ -9,32 +9,77 @@
     c. 到点后一分钟的 UTC 钟面，timezone 写成不可用的名字         → 不生效；到点后一分钟触发 = 悄悄按 UTC 跑了
   等接入层的定时器到点：账本里出现这条投递 → 控制面建出构建 → 作业在 Linux 工位上跑完；收尾删掉临时工作流。
 
-用法（本机把这个文件传到测试机的 /tmp 之后）：
+用法（本机把这个文件传到测试机的 /tmp 之后；机器专用的取值放在一个环境文件里，先导入它再运行）：
+    set -a; . <环境文件>; set +a
     cd /tmp && nohup python3 -I /tmp/verify_schedule_timezone_testbox.py > /tmp/xxx.out 2>&1 &
     LEAD 是到点时刻至少在多少秒之后（缺省 360）；WAIT 是到点之后最多再等多少秒（缺省 240）。
+    环境文件里要有这八项，都不设缺省值；缺任何一项，脚本在动任何文件之前停下（打印一行 SCHEDULE_TZ_VERIFY_ABORT，退出码 2）：
+        OHPCD_VERIFY_CONTROL_URL    控制面地址：只写协议 + 主机（可带端口）；是 http 时主机必须是回环地址，否则用 https
+        OHPCD_VERIFY_ENGINE_DB      接入层账本库（SQLite 文件）的路径，以只读方式打开
+        OHPCD_VERIFY_REPO_DIR       测试仓目录
+        OHPCD_VERIFY_REPO           测试仓的名字（账本里投递记的 repo）
+        OHPCD_VERIFY_LINUX_WORKER   Linux 工位的主机名
+        OHPCD_VERIFY_SECRETS_ENV    放登录令牌密钥（JWT_SECRET）的环境文件
+        OHPCD_VERIFY_CONTROL_ENV    控制面的环境文件（管理员名单取自这里）
+        OHPCD_VERIFY_ENGINE_UNIT    接入层的系统单元名（取最近的日志用）
     登录令牌在进程内签发，不打印；最后一行是 SCHEDULE_TZ_VERIFY_SUMMARY。
 """
 import base64
 import hashlib
 import hmac
+import ipaddress
 import json
 import os
+import shlex
 import sqlite3
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-CONTROL = "http://127.0.0.1:8091"
-DB = "file:/var/lib/ohpcd-webhook/engine-go.db?mode=ro"
-REPO_DIR = "/var/lib/ohpcd-webhook/forge/OpenHarmonyPCDeveloper/ohpcd-webhook-runner-test"
-REPO = "openharmonypcdeveloper/ohpcd-webhook-runner-test"
+
+# ── 机器专用的取值：八项都由环境变量给出，不设缺省值；缺任何一项就在动任何文件之前停下 ──
+def stop(message):
+    print("SCHEDULE_TZ_VERIFY_ABORT " + message, flush=True)
+    sys.exit(2)
+
+
+ENV_NAMES = ("OHPCD_VERIFY_CONTROL_URL", "OHPCD_VERIFY_ENGINE_DB", "OHPCD_VERIFY_REPO_DIR", "OHPCD_VERIFY_REPO",
+             "OHPCD_VERIFY_LINUX_WORKER", "OHPCD_VERIFY_SECRETS_ENV", "OHPCD_VERIFY_CONTROL_ENV",
+             "OHPCD_VERIFY_ENGINE_UNIT")
+missing = [name for name in ENV_NAMES if not os.environ.get(name)]
+if missing:
+    stop("缺少环境变量：" + " ".join(missing))
+CONTROL_URL = os.environ["OHPCD_VERIFY_CONTROL_URL"]
+DB_PATH = os.environ["OHPCD_VERIFY_ENGINE_DB"]
+REPO_DIR = os.environ["OHPCD_VERIFY_REPO_DIR"]
+REPO = os.environ["OHPCD_VERIFY_REPO"]
+LINUX_WORKER = os.environ["OHPCD_VERIFY_LINUX_WORKER"]
+SECRETS_ENV = os.environ["OHPCD_VERIFY_SECRETS_ENV"]
+CONTROL_ENV = os.environ["OHPCD_VERIFY_CONTROL_ENV"]
+ENGINE_UNIT = os.environ["OHPCD_VERIFY_ENGINE_UNIT"]
+
+# 脚本带着登录令牌调用控制面，令牌不能经明文网络发出去：地址只许协议 + 主机（可带端口），http 时主机必须是回环地址。
+try:
+    parts = urllib.parse.urlsplit(CONTROL_URL)
+    host = parts.hostname
+    ok = (parts.scheme in ("http", "https") and bool(host)
+          and parts.username is None and parts.password is None
+          and parts.path in ("", "/") and parts.query == "" and parts.fragment == "")
+    if ok and parts.scheme == "http":
+        ok = host == "localhost" or ipaddress.ip_address(host).is_loopback
+except ValueError:
+    ok = False
+if not ok:
+    stop("OHPCD_VERIFY_CONTROL_URL 必须是回环地址或 https 地址")
+CONTROL = CONTROL_URL.rstrip("/")
+DB = "file:" + DB_PATH + "?mode=ro"
 WF = ".github/workflows/zz-schedule-tz-smoke.yml"
 ZONE = "Asia/Shanghai"
 BAD_ZONE = "Mars/Olympus"
-LINUX_WORKER = "ohpcd-cicd"
 LEAD = int(os.environ.get("LEAD", "360"))  # 到点时刻至少在多少秒之后（要盖过一个刷新间隔 + 一轮扫描）
 WAIT = int(os.environ.get("WAIT", "240"))  # 到点之后最多再等多少秒
 
@@ -168,9 +213,9 @@ def finish(aborted=False):
 
 # ── 0. 登录、工位、放临时工作流 ───────────────────────────────────────────────
 started = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
-secret = env_value("/etc/ohpcd/secrets.env", "JWT_SECRET")
-# 管理员名单取自 Go 版控制面的环境文件（8091 上的控制面读的就是这一份）
-admins = [a.strip() for a in (env_value("/etc/ohpcd-control/control-go-main.env", "OHPCD_CONTROL_ADMIN_USERNAMES") or "").split(",")
+secret = env_value(SECRETS_ENV, "JWT_SECRET")
+# 管理员名单取自 Go 版控制面的环境文件（OHPCD_VERIFY_CONTROL_URL 指向的控制面读的就是这一份）
+admins = [a.strip() for a in (env_value(CONTROL_ENV, "OHPCD_CONTROL_ADMIN_USERNAMES") or "").split(",")
           if a.strip()]
 tok = mint(secret, admins[0])
 _, workers, _, _ = api("GET", "/v1/workers?limit=200", tok)
@@ -186,9 +231,9 @@ info("到点时刻", {"utc": target_utc.strftime("%Y-%m-%d %H:%M"), ZONE: sh.str
 if len({CRON_A, CRON_B, CRON_C}) != 3:
     print("SCHEDULE_TZ_VERIFY_ABORT 三条 cron 里有撞成同一个钟面的")
     finish(aborted=True)
-sibling = os.path.join(REPO_DIR, ".github/workflows/ci.yml")
-if not os.path.isfile(sibling):
-    print(f"SCHEDULE_TZ_VERIFY_ABORT 测试仓目录里没有 {sibling}")
+wf_dir = os.path.join(REPO_DIR, ".github/workflows")
+if not os.path.isdir(wf_dir):
+    print("SCHEDULE_TZ_VERIFY_ABORT 测试仓目录里没有 .github/workflows 目录")
     finish(aborted=True)
 if os.path.exists(wf_path):
     with open(wf_path, encoding="utf-8") as f:
@@ -196,7 +241,7 @@ if os.path.exists(wf_path):
             print(f"SCHEDULE_TZ_VERIFY_ABORT {wf_path} 已存在且不是本脚本放的，不覆盖")
             finish(aborted=True)
 else:
-    st = os.stat(sibling)
+    st = os.stat(wf_dir)
     with open(wf_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(WORKFLOW)
     os.chown(wf_path, st.st_uid, st.st_gid)
@@ -212,7 +257,7 @@ while True:
         break
     time.sleep(5)
 if not fired:
-    info("接入层最近的日志", os.popen("journalctl -u ohpcd-webhook-engine-go --since '20 min ago' --no-pager -o cat"
+    info("接入层最近的日志", os.popen("journalctl -u " + shlex.quote(ENGINE_UNIT) + " --since '20 min ago' --no-pager -o cat"
                                    " | grep -v 'GET /healthz' | tail -12").read())
 expect(f"到点那一刻（UTC {STAMP}）账本里有这个工作流的定时触发投递（到点后最多等了 {WAIT} 秒）",
        any(d["delivery_id"].endswith("-" + STAMP) for d in fired), [(d["delivery_id"], d["cron"]) for d in fired])

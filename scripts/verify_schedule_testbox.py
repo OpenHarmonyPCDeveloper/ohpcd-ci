@@ -7,31 +7,76 @@
   3. 核对投递、构建、作业日志（github.event.schedule 取到的是触发的 cron）、执行作业的是 Linux 工位；
   4. 收尾：删掉临时工作流（CHECK_REMOVAL=1 时再等一轮，确认删掉之后不再触发）。
 
-用法（测试机）：
+用法（测试机）：机器专用的取值放在一个环境文件里，先导入它再运行：
+    set -a; . <环境文件>; set +a
     python3 -I verify_schedule_testbox.py                # 最多等 11 分钟（覆盖一个刷新间隔 + 一个 cron 周期）
     WAIT=900 CHECK_REMOVAL=1 python3 -I verify_schedule_testbox.py
+环境文件里要有这八项，都不设缺省值；缺任何一项，脚本在动任何文件之前停下（打印一行 SCHEDULE_VERIFY_ABORT，退出码 2）：
+    OHPCD_VERIFY_CONTROL_URL    控制面地址：只写协议 + 主机（可带端口）；是 http 时主机必须是回环地址，否则用 https
+    OHPCD_VERIFY_ENGINE_DB      接入层账本库（SQLite 文件）的路径，以只读方式打开
+    OHPCD_VERIFY_REPO_DIR       测试仓目录
+    OHPCD_VERIFY_REPO           测试仓的名字（账本里投递记的 repo）
+    OHPCD_VERIFY_LINUX_WORKER   Linux 工位的主机名
+    OHPCD_VERIFY_SECRETS_ENV    放登录令牌密钥（JWT_SECRET）的环境文件
+    OHPCD_VERIFY_CONTROL_ENV    控制面的环境文件（管理员名单取自这里）
+    OHPCD_VERIFY_ENGINE_UNIT    接入层的系统单元名（取最近的日志用）
 登录令牌在进程内签发，不打印；最后一行是 SCHEDULE_VERIFY_SUMMARY。
 """
 import base64
 import hashlib
 import hmac
+import ipaddress
 import json
 import os
+import shlex
 import shutil
 import sqlite3
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-CONTROL = "http://127.0.0.1:8091"
-DB = "file:/var/lib/ohpcd-webhook/engine-go.db?mode=ro"
-REPO_DIR = "/var/lib/ohpcd-webhook/forge/OpenHarmonyPCDeveloper/ohpcd-webhook-runner-test"
-REPO = "openharmonypcdeveloper/ohpcd-webhook-runner-test"
+
+# ── 机器专用的取值：八项都由环境变量给出，不设缺省值；缺任何一项就在动任何文件之前停下 ──
+def stop(message):
+    print("SCHEDULE_VERIFY_ABORT " + message, flush=True)
+    sys.exit(2)
+
+
+ENV_NAMES = ("OHPCD_VERIFY_CONTROL_URL", "OHPCD_VERIFY_ENGINE_DB", "OHPCD_VERIFY_REPO_DIR", "OHPCD_VERIFY_REPO",
+             "OHPCD_VERIFY_LINUX_WORKER", "OHPCD_VERIFY_SECRETS_ENV", "OHPCD_VERIFY_CONTROL_ENV",
+             "OHPCD_VERIFY_ENGINE_UNIT")
+missing = [name for name in ENV_NAMES if not os.environ.get(name)]
+if missing:
+    stop("缺少环境变量：" + " ".join(missing))
+CONTROL_URL = os.environ["OHPCD_VERIFY_CONTROL_URL"]
+DB_PATH = os.environ["OHPCD_VERIFY_ENGINE_DB"]
+REPO_DIR = os.environ["OHPCD_VERIFY_REPO_DIR"]
+REPO = os.environ["OHPCD_VERIFY_REPO"]
+LINUX_WORKER = os.environ["OHPCD_VERIFY_LINUX_WORKER"]
+SECRETS_ENV = os.environ["OHPCD_VERIFY_SECRETS_ENV"]
+CONTROL_ENV = os.environ["OHPCD_VERIFY_CONTROL_ENV"]
+ENGINE_UNIT = os.environ["OHPCD_VERIFY_ENGINE_UNIT"]
+
+# 脚本带着登录令牌调用控制面，令牌不能经明文网络发出去：地址只许协议 + 主机（可带端口），http 时主机必须是回环地址。
+try:
+    parts = urllib.parse.urlsplit(CONTROL_URL)
+    host = parts.hostname
+    ok = (parts.scheme in ("http", "https") and bool(host)
+          and parts.username is None and parts.password is None
+          and parts.path in ("", "/") and parts.query == "" and parts.fragment == "")
+    if ok and parts.scheme == "http":
+        ok = host == "localhost" or ipaddress.ip_address(host).is_loopback
+except ValueError:
+    ok = False
+if not ok:
+    stop("OHPCD_VERIFY_CONTROL_URL 必须是回环地址或 https 地址")
+CONTROL = CONTROL_URL.rstrip("/")
+DB = "file:" + DB_PATH + "?mode=ro"
 WF = ".github/workflows/zz-schedule-smoke.yml"
 CRON = "*/5 * * * *"
-LINUX_WORKER = "ohpcd-cicd"
 WAIT = int(os.environ.get("WAIT", "660"))
 CHECK_REMOVAL = os.environ.get("CHECK_REMOVAL") == "1"
 WORKFLOW = """name: Schedule smoke
@@ -141,18 +186,18 @@ def finish(aborted=False):
 
 # ── 0. 登录、工位、放临时工作流 ───────────────────────────────────────────────
 started = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
-secret = env_value("/etc/ohpcd/secrets.env", "JWT_SECRET")
-# 管理员名单取自 Go 版控制面的环境文件（8091 上的控制面读的就是这一份）
-admins = [a.strip() for a in (env_value("/etc/ohpcd-control/control-go-main.env", "OHPCD_CONTROL_ADMIN_USERNAMES") or "").split(",")
+secret = env_value(SECRETS_ENV, "JWT_SECRET")
+# 管理员名单取自 Go 版控制面的环境文件（OHPCD_VERIFY_CONTROL_URL 指向的控制面读的就是这一份）
+admins = [a.strip() for a in (env_value(CONTROL_ENV, "OHPCD_CONTROL_ADMIN_USERNAMES") or "").split(",")
           if a.strip()]
 tok = mint(secret, admins[0])
 _, workers, _, _ = api("GET", "/v1/workers?limit=200", tok)
 workers = (workers or {}).get("items", [])
 info("在线工位", [(w.get("hostname"), w.get("os")) for w in workers if w.get("online")])
 
-sibling = os.path.join(REPO_DIR, ".github/workflows/ci.yml")
-if not os.path.isfile(sibling):
-    print(f"SCHEDULE_VERIFY_ABORT 测试仓目录里没有 {sibling}")
+wf_dir = os.path.join(REPO_DIR, ".github/workflows")
+if not os.path.isdir(wf_dir):
+    print("SCHEDULE_VERIFY_ABORT 测试仓目录里没有 .github/workflows 目录")
     finish(aborted=True)
 if os.path.exists(wf_path):
     with open(wf_path, encoding="utf-8") as f:
@@ -160,7 +205,7 @@ if os.path.exists(wf_path):
             print(f"SCHEDULE_VERIFY_ABORT {wf_path} 已存在且不是本脚本放的，不覆盖")
             finish(aborted=True)
 else:
-    st = os.stat(sibling)
+    st = os.stat(wf_dir)
     with open(wf_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(WORKFLOW)
     os.chown(wf_path, st.st_uid, st.st_gid)
@@ -179,7 +224,7 @@ while True:
         break
     time.sleep(5)
 if not delivered:
-    info("接入层最近的日志", os.popen("journalctl -u ohpcd-webhook-engine-go --since '20 min ago' --no-pager -o cat"
+    info("接入层最近的日志", os.popen("journalctl -u " + shlex.quote(ENGINE_UNIT) + " --since '20 min ago' --no-pager -o cat"
                                    " | grep -v 'GET /healthz' | tail -12").read())
 expect(f"到点后账本里出现定时触发的投递（最多等了 {WAIT} 秒）", bool(delivered), len(delivered))
 if not delivered:
@@ -191,8 +236,9 @@ expect("投递的来源、事件头、事件名三列都是 schedule",
 expect("投递记的仓库是测试仓", first["repo"] == REPO, first["repo"])
 expect("投递已交给控制面（submitted）", first["state"] == "submitted", (first["state"], first["reason"]))
 payload = json.loads(first["payload"] or "{}")
+ref = payload.get("ref") or ""
 expect("载荷记着默认分支、工作流路径与触发的 cron",
-       payload.get("ref") == "refs/heads/main" and payload.get("workflow") == WF and payload.get("schedule") == CRON, payload)
+       ref.startswith("refs/heads/") and payload.get("workflow") == WF and payload.get("schedule") == CRON, payload)
 stamp = first["delivery_id"].rsplit("-", 1)[-1]
 expect("投递编号以 schedule- 开头，末尾是到点的 UTC 时刻，分钟是 5 的整数倍",
        first["delivery_id"].startswith("schedule-") and len(stamp) == 12 and int(stamp[10:12]) % 5 == 0, stamp)
@@ -219,7 +265,8 @@ info("构建", {k: run.get(k) for k in ("run_number", "status", "conclusion", "e
 expect("构建的事件名是 schedule", run.get("event_name") == "schedule", (run.get("event_name"), code, message))
 expect("构建跑的是声明了 schedule 的那个工作流文件，工作流名取自文件里的 name",
        run.get("workflow_path") == WF and run.get("workflow_name") == "Schedule smoke", (run.get("workflow_path"), run.get("workflow_name")))
-expect("构建在默认分支 main 的最新提交上", run.get("head_ref") == "refs/heads/main" and run.get("ref_name") == "main"
+branch = ref[len("refs/heads/"):]  # 引用里分支名那一段
+expect("构建在默认分支的最新提交上", run.get("head_ref") == ref and run.get("ref_name") == branch
        and run.get("ref_type") == "branch" and run.get("head_sha") == first["head_sha"],
        (run.get("head_ref"), run.get("ref_name"), run.get("ref_type")))
 expect("构建已结束并且成功", run.get("status") == "completed" and run.get("conclusion") == "success",
@@ -250,7 +297,7 @@ if jobs:
 info("作业日志（输出行）", [ln for ln in lines if ln.strip()][:20])
 expect("日志里缺省环境变量 GITHUB_EVENT_NAME 是 schedule、GITHUB_REF 是默认分支",
        any(ln.strip() == "env event_name=schedule" for ln in lines)
-       and any(ln.strip() == "env ref=refs/heads/main" for ln in lines))
+       and any(ln.strip() == "env ref=" + ref for ln in lines))
 expect("日志里 github.event_name 是 schedule", any(ln.strip() == "expr event_name=schedule" for ln in lines))
 expect("日志里 github.event.schedule 是触发的 cron", any(ln.strip() == "expr schedule=" + CRON for ln in lines),
        [ln for ln in lines if "schedule=" in ln])

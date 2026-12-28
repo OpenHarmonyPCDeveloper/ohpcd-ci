@@ -16,7 +16,7 @@ OHPCD 服务端的持续集成功能包与接入层，建立在内核 `ohpcd-ker
 | `internal/ciapi` | 本仓库的 HTTP 接口处理 |
 | `internal/ingress` | 接入层：接收代码托管平台的推送事件，翻译成任务，回写结果 |
 | `internal/depcheck` | 依赖检查（测试） |
-| `scripts/` | 定时触发（工作流 `on: schedule`）的两个核对脚本，在测试机上运行，见「构建与测试」 |
+| `scripts/` | 核对用的脚本：两个核对定时触发的真实链路（在测试机上运行），两个只读查看平台接口和账本里投递的形状；见「构建与测试」 |
 | `docs/` | 说明文档，见下 |
 
 `internal/` 下的包只能在本仓库里引用。
@@ -43,7 +43,7 @@ OHPCD 服务端的持续集成功能包与接入层，建立在内核 `ohpcd-ker
 
 依赖检查的测试要读内核仓库的 `docs/kernel-code-interface.md`，默认到同级的 `ohpcd-kernel` 目录里找，也可以用环境变量 `OHPCD_KERNEL_INTERFACE_DOC` 指出它的位置。改了迁移文件之后重新生成清单：`go test ./internal/cimigrations -run TestMigrationsMatchManifest -update`。
 
-`scripts/` 下的两个脚本不在本机构建和测试的范围里，它们在测试机上运行，用 `python3 -I` 启动，核对定时触发的真实链路：`verify_schedule_testbox.py` 核对一次定时触发的投递、运行和作业日志；`verify_schedule_timezone_testbox.py` 核对到点时刻是不是按工作流里写的时区判断。两个脚本都只放一个临时的工作流文件，跑完删掉；用法写在各自文件的开头。机器专用的取值（控制面地址、账本库与测试仓的位置、工位的主机名等）由带 `OHPCD_VERIFY_` 前缀的环境变量给出，不随仓库发布。
+`scripts/` 下的两个脚本不在本机构建和测试的范围里，它们在测试机上运行，用 `python3 -I` 启动，核对定时触发的真实链路：`verify_schedule_testbox.py` 核对一次定时触发的投递、运行和作业日志；`verify_schedule_timezone_testbox.py` 核对到点时刻是不是按工作流里写的时区判断。两个脚本都只放一个临时的工作流文件，跑完删掉；用法写在各自文件的开头。机器专用的取值（控制面地址、账本库与测试仓的位置、工位的主机名等）由带 `OHPCD_VERIFY_` 前缀的环境变量给出，不随仓库发布。另有两个只读的脚本，用来核对平台接口的应答和账本里投递的形状：`inspect_ledger_payloads.py` 先给接入层的账本库做一份副本，只在副本上查看，不输出载荷的原文；`probe_forge_fields.py` 调平台的两个接口，只输出键名和几个候选键的取值。用法写在各自文件的开头。
 
 ## 许可证
 

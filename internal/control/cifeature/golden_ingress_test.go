@@ -1,6 +1,7 @@
 package cifeature_test
 
 import (
+	"bytes"
 	"errors"
 	"os"
 	"strings"
@@ -34,6 +35,14 @@ var goldenIngressTables = map[string]string{
 
 var goldenIngressNames = map[string]string{goldenGatewayToken: "gateway", goldenIngressToken: "ingress"}
 
+// goldenSplitMark：金样里拆开存的字符串用的分隔符（U+E000，专用区字符，录下来的内容里没有）。
+const goldenSplitMark = "\uE000"
+
+// goldenRestore：金样里拆开存的字符串，读入时删掉分隔符拼回原值。
+func goldenRestore(raw []byte) []byte {
+	return bytes.ReplaceAll(raw, []byte(goldenSplitMark), nil)
+}
+
 // TestGoldenAuthIngress：换几套环境变量各读一次配置——ingress_url / ingress_service_name 的规范形式、回调用的令牌是
 // 令牌表里的哪一枚、接入层算不算配齐了；两项不合法时报的是哪个字段、哪一句。
 func TestGoldenAuthIngress(t *testing.T) {
@@ -41,7 +50,7 @@ func TestGoldenAuthIngress(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	decoded, err := py.DecodeJSONOrdered(data)
+	decoded, err := py.DecodeJSONOrdered(goldenRestore(data))
 	if err != nil {
 		t.Fatal(err)
 	}

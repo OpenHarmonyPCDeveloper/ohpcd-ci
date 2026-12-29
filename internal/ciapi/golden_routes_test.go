@@ -1,6 +1,7 @@
 package ciapi_test
 
 import (
+	"bytes"
 	"os"
 	"sort"
 	"strings"
@@ -28,6 +29,14 @@ var goldenNewCIRoutes = []string{
 // goldenCIRoutes：CI 登记的路由条数（路由表里一条是一项「方法 + 路径」）。
 const goldenCIRoutes = 33
 
+// goldenSplitMark：金样里拆开存的字符串用的分隔符（U+E000，专用区字符，录下来的内容里没有）。
+const goldenSplitMark = "\uE000"
+
+// goldenRestore：金样里拆开存的字符串，读入时删掉分隔符拼回原值。
+func goldenRestore(raw []byte) []byte {
+	return bytes.ReplaceAll(raw, []byte(goldenSplitMark), nil)
+}
+
 // TestGoldenRoutes_CI：CI 登记的路由对金样——金样里路径由 CI 登记的行逐条核对路径与方法；金样里没有的逐条点名；
 // 登记的总数钉住（去掉 Go 版新增的那几条之后，与金样一样多）。
 func TestGoldenRoutes_CI(t *testing.T) {
@@ -35,7 +44,7 @@ func TestGoldenRoutes_CI(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	decoded, err := py.DecodeJSONOrdered(data)
+	decoded, err := py.DecodeJSONOrdered(goldenRestore(data))
 	if err != nil {
 		t.Fatal(err)
 	}

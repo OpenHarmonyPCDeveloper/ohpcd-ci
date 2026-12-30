@@ -23,6 +23,7 @@
         OHPCD_VERIFY_CONTROL_ENV    控制面的环境文件（管理员名单取自这里）
         OHPCD_VERIFY_ENGINE_UNIT    接入层的系统单元名（取最近的日志用）
     账本库的文件不存在时，脚本同样在动任何文件、连接任何服务之前停下（打印一行 SCHEDULE_TZ_VERIFY_ABORT，退出码 2）。
+    放下临时工作流以后读账本库出错时（例如库文件损坏、表不存在、被锁住），脚本会收走临时工作流后停下（打印一行 SCHEDULE_TZ_VERIFY_ABORT，汇总里 aborted=1，退出码 1）。
     登录令牌在进程内签发，不打印；汇总一行是 SCHEDULE_TZ_VERIFY_SUMMARY，最后一行是 SCHEDULE_TZ_VERIFY_DONE。
 """
 import base64
@@ -177,12 +178,19 @@ def info(name, detail):
 
 
 def rows(sql, args=()):
-    con = sqlite3.connect(DB, uri=True, timeout=10)
-    con.row_factory = sqlite3.Row
+    """读账本库出错时（连接或查询抛 sqlite3.Error，例如库文件损坏、表不存在、被锁住）不让异常带着 Traceback 冒出来：
+    打印一行 SCHEDULE_TZ_VERIFY_ABORT，收走临时工作流后中止。"""
+    con = None
     try:
+        con = sqlite3.connect(DB, uri=True, timeout=10)
+        con.row_factory = sqlite3.Row
         return [dict(r) for r in con.execute(sql, args).fetchall()]
+    except sqlite3.Error as exc:
+        print(f"SCHEDULE_TZ_VERIFY_ABORT 读账本库出错（{type(exc).__name__}：{exc}）", flush=True)
+        finish(aborted=True)
     finally:
-        con.close()
+        if con is not None:
+            con.close()
 
 
 def mine(since):

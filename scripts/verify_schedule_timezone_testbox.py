@@ -186,7 +186,7 @@ def rows(sql, args=()):
 
 
 def mine(since):
-    """这个工作流自 since 以来的定时触发投递（三条 cron 各自算）。"""
+    """这个工作流自 since 以来的定时触发投递（三条 cron 各自算）；payload 解析不了或不是 JSON 对象的跳过。"""
     out = []
     for row in rows("select delivery_id, repo, state, reason, payload, created_at from deliveries"
                     " where source = 'schedule' and repo = ? and created_at >= ? order by delivery_id", (REPO, since)):
@@ -194,7 +194,7 @@ def mine(since):
             payload = json.loads(row["payload"] or "{}")
         except ValueError:
             payload = {}
-        if payload.get("workflow") == WF:
+        if isinstance(payload, dict) and payload.get("workflow") == WF:
             row["cron"] = payload.get("schedule")
             out.append(row)
     return out

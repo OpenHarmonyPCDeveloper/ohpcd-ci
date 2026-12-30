@@ -1,6 +1,6 @@
 {
  "version": 2,
- "about": "GitHub Actions 表达式的一致性语料：控制面的实现与 Runner 的实现（`native/pkg/expr`）必须对每一条给出同样的结果。改任何一份实现的行为，先改这里，再让两边同时过（PROTOCOL.md §3.13）。hashFiles 只在 Runner 上实现（要读工位的文件），控制面把它当作不认识的函数——它不在共用语料里，各边的单测自己盯。",
+ "about": "GitHub Actions 表达式的一致性语料：控制面的实现与 Runner 的实现（`pkg/expr`）必须对每一条给出同样的结果。改任何一份实现的行为，先改这里，再让两边同时过（PROTOCOL.md §3.13）。hashFiles 只在 Runner 上实现（要读工位的文件），控制面把它当作不认识的函数——它不在共用语料里，各边的单测自己盯。",
  "fields": {
   "cases": "expr：整段是一个表达式；expect 是求值结果（数值按值比较），error 是 ExprError 的类别码",
   "templates": "text：`${{ … }}` 与字面量混排的字符串，渲染成 expect；整段只有一个表达式而结果是数组 / 对象时报 argument",

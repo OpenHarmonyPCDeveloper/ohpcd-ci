@@ -22,7 +22,7 @@
     OHPCD_VERIFY_ENGINE_UNIT    接入层的系统单元名（取最近的日志用）
 账本库的文件不存在时，脚本同样在动任何文件、连接任何服务之前停下（打印一行 SCHEDULE_VERIFY_ABORT，退出码 2）。
 放下临时工作流以后读账本库出错时（例如库文件损坏、表不存在、被锁住），脚本会收走临时工作流后停下（打印一行 SCHEDULE_VERIFY_ABORT，汇总里 aborted=1，退出码 1）。
-登录令牌在进程内签发，不打印；最后一行是 SCHEDULE_VERIFY_SUMMARY。
+登录令牌在进程内签发，不打印；汇总一行是 SCHEDULE_VERIFY_SUMMARY，最后一行是 SCHEDULE_VERIFY_DONE。
 """
 import base64
 import hashlib

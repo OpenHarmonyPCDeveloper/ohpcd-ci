@@ -23,7 +23,7 @@
         OHPCD_VERIFY_CONTROL_ENV    控制面的环境文件（管理员名单取自这里）
         OHPCD_VERIFY_ENGINE_UNIT    接入层的系统单元名（取最近的日志用）
     账本库的文件不存在时，脚本同样在动任何文件、连接任何服务之前停下（打印一行 SCHEDULE_TZ_VERIFY_ABORT，退出码 2）。
-    登录令牌在进程内签发，不打印；最后一行是 SCHEDULE_TZ_VERIFY_SUMMARY。
+    登录令牌在进程内签发，不打印；汇总一行是 SCHEDULE_TZ_VERIFY_SUMMARY，最后一行是 SCHEDULE_TZ_VERIFY_DONE。
 """
 import base64
 import hashlib
